@@ -53,11 +53,13 @@ public record MGEAttachedSideConfig(Map<TransmissionType, AttachedSideConfig.Lig
 
     public record LightConfigInfo(Map<RelativeSide, DataType> sideConfig,
                                   boolean isEjecting) implements IPersistentConfigInfo {
+        /**
+         * ドロップ生成機のアイテム。出力スロット3つは機械側で1つの区分（OUTPUT）にまとまっているので、
+         * モデルのアイテムポートがある正面を OUTPUT にする。背面はエネルギーのスロット。
+         */
         public static final AttachedSideConfig.LightConfigInfo THREE_OUTPUT = Util.make(() -> {
             Map<RelativeSide, DataType> sideConfig = new EnumMap<>(RelativeSide.class);
-            sideConfig.put(RelativeSide.RIGHT, DataType.OUTPUT_1);
-            sideConfig.put(RelativeSide.FRONT, DataType.OUTPUT_2);
-            sideConfig.put(RelativeSide.LEFT, DataType.OUTPUT);
+            sideConfig.put(RelativeSide.FRONT, DataType.OUTPUT);
             sideConfig.put(RelativeSide.BACK, DataType.ENERGY);
             return new AttachedSideConfig.LightConfigInfo(sideConfig, true);
         });
@@ -68,16 +70,16 @@ public record MGEAttachedSideConfig(Map<TransmissionType, AttachedSideConfig.Lig
             sideConfig.put(RelativeSide.RIGHT, DataType.OUTPUT_1);
             sideConfig.put(RelativeSide.FRONT, DataType.OUTPUT_2);
             sideConfig.put(RelativeSide.TOP, DataType.OUTPUT);
-            sideConfig.put(RelativeSide.BACK, DataType.ENERGY);
             return new AttachedSideConfig.LightConfigInfo(sideConfig, true);
         });
 
         public static final AttachedSideConfig.LightConfigInfo TWO_INPUT_ONE_OUTPUT = Util.make(() -> {
             Map<RelativeSide, DataType> sideConfig = new EnumMap<>(RelativeSide.class);
-            sideConfig.put(RelativeSide.LEFT, DataType.OUTPUT);
-            sideConfig.put(RelativeSide.TOP, DataType.OUTPUT_1);
-            sideConfig.put(RelativeSide.RIGHT, DataType.OUTPUT_2);
-            sideConfig.put(RelativeSide.BACK, DataType.ENERGY);
+            //核酸遠心分離機のケミカル。機械側の区分は INPUT_1・INPUT_2（フェノールとクロロホルムの入力タンク）と OUTPUT（DNA）。
+            //Mekanism の化学混成機（TWO_INPUT_AND_OUT）と同じ並び。
+            sideConfig.put(RelativeSide.LEFT, DataType.INPUT_1);
+            sideConfig.put(RelativeSide.RIGHT, DataType.INPUT_2);
+            sideConfig.put(RelativeSide.FRONT, DataType.OUTPUT);
             return new AttachedSideConfig.LightConfigInfo(sideConfig, true);
         });
 
@@ -87,7 +89,6 @@ public record MGEAttachedSideConfig(Map<TransmissionType, AttachedSideConfig.Lig
             sideConfig.put(RelativeSide.TOP, DataType.INPUT_2);
             sideConfig.put(RelativeSide.FRONT, DataType.INPUT);
             sideConfig.put(RelativeSide.RIGHT, DataType.OUTPUT);
-            sideConfig.put(RelativeSide.BACK, DataType.ENERGY);
             return new AttachedSideConfig.LightConfigInfo(sideConfig, true);
         });
 

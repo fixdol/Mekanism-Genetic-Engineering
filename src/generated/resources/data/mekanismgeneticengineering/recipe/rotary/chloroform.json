@@ -1,0 +1,19 @@
+{
+  "type": "mekanism:rotary",
+  "chemical_input": {
+    "amount": 1,
+    "chemical": "mekanismgeneticengineering:chloroform"
+  },
+  "chemical_output": {
+    "amount": 1,
+    "id": "mekanismgeneticengineering:chloroform"
+  },
+  "fluid_input": {
+    "amount": 1,
+    "tag": "c:chloroform"
+  },
+  "fluid_output": {
+    "amount": 1,
+    "id": "mekanismgeneticengineering:chloroform"
+  }
+}

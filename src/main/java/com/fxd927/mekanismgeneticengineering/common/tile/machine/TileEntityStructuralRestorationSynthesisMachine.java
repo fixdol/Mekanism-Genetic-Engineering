@@ -60,6 +60,7 @@ public class TileEntityStructuralRestorationSynthesisMachine extends MGETileEnti
             CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_ENERGY_REDUCED_RATE,
             CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_LEFT_INPUT,
             CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_RIGHT_INPUT,
+            CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_INPUT,
             CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_OUTPUT_SPACE,
             CachedRecipe.OperationTracker.RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT
     );
@@ -72,11 +73,11 @@ public class TileEntityStructuralRestorationSynthesisMachine extends MGETileEnti
     @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerChemicalTankWrapper.class, methodNames = {"getRightInput", "getRightInputCapacity", "getRightInputNeeded",
             "getRightInputFilledPercentage"}, docPlaceholder = "right input tank")
     public IChemicalTank secondTank;
-    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerChemicalTankWrapper.class, methodNames = {"getRightInput", "getRightInputCapacity", "getRightInputNeeded",
-            "getRightInputFilledPercentage"}, docPlaceholder = "right input tank")
+    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerChemicalTankWrapper.class, methodNames = {"getThirdInput", "getThirdInputCapacity", "getThirdInputNeeded",
+            "getThirdInputFilledPercentage"}, docPlaceholder = "third input tank")
     public IChemicalTank thirdTank;
     @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerChemicalTankWrapper.class, methodNames = {"getOutput", "getOutputCapacity", "getOutputNeeded",
-            "getOutputFilledPercentage"}, docPlaceholder = "output (center) tank")
+            "getOutputFilledPercentage"}, docPlaceholder = "output tank")
     public IChemicalTank outputTank;
 
 
@@ -89,12 +90,6 @@ public class TileEntityStructuralRestorationSynthesisMachine extends MGETileEnti
     private final IInputHandler<@NotNull ChemicalStack> thirdInputHandler;
 
     private MachineEnergyContainer<TileEntityStructuralRestorationSynthesisMachine> energyContainer;
-    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getOutputItem", docPlaceholder = "output item slot")
-    ChemicalInventorySlot firstInputSlot;
-    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getOutputItem", docPlaceholder = "output item slot")
-    ChemicalInventorySlot secondInputSlot;
-    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getOutputItem", docPlaceholder = "output item slot")
-    ChemicalInventorySlot thirdInputSlot;
     @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getOutputItem", docPlaceholder = "output item slot")
     ChemicalInventorySlot outputSlot;
     @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getEnergyItem", docPlaceholder = "energy slot")
@@ -125,8 +120,8 @@ public class TileEntityStructuralRestorationSynthesisMachine extends MGETileEnti
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.CHEMICAL)
                 .setCanTankEject(tank -> tank == outputTank);
 
-        firstInputHandler = InputHelper.getInputHandler(firstTank, CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_INPUT);
-        secondInputHandler = InputHelper.getInputHandler(secondTank, CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_INPUT);
+        firstInputHandler = InputHelper.getInputHandler(firstTank, CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_LEFT_INPUT);
+        secondInputHandler = InputHelper.getInputHandler(secondTank, CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_RIGHT_INPUT);
         thirdInputHandler = InputHelper.getInputHandler(thirdTank, CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_INPUT);
         outputHandler = OutputHelper.getOutputHandler(outputTank, CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_OUTPUT_SPACE);
     }

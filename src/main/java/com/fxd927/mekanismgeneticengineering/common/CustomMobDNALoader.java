@@ -1,8 +1,8 @@
 package com.fxd927.mekanismgeneticengineering.common;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.mojang.logging.LogUtils;
 import mekanism.api.MekanismAPI;
 import mekanism.api.chemical.Chemical;
 import net.minecraft.core.Holder;
@@ -14,9 +14,12 @@ import net.minecraft.world.entity.EntityType;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
 
+@SuppressWarnings("removal")
 public class CustomMobDNALoader extends SimpleJsonResourceReloadListener {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
     private static final Map<EntityType<?>, Holder<Chemical>> CUSTOM_MAPPINGS = new HashMap<>();
 
     public CustomMobDNALoader() {
@@ -29,28 +32,29 @@ public class CustomMobDNALoader extends SimpleJsonResourceReloadListener {
         CUSTOM_MAPPINGS.clear();
 
         for (var entry : jsons.entrySet()) {
-            JsonObject obj = entry.getValue().getAsJsonObject();
-            String entityId = obj.get("entity").getAsString();
-            String chemicalId = obj.get("chemical").getAsString();
-
-            EntityType<?> entity = EntityType.byString(entityId).orElse(null);
-
-            ResourceLocation chemRL;
+            ResourceLocation file = entry.getKey();
             try {
-                String[] split = chemicalId.split(":", 2);
-                if (split.length == 2) {
-                    chemRL = ResourceLocation.fromNamespaceAndPath(split[0], split[1]);
-                } else {
-                    chemRL = ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, split[0]);
+                JsonObject obj = entry.getValue().getAsJsonObject();
+                String entityId = obj.get("entity").getAsString();
+                String chemicalId = obj.get("chemical").getAsString();
+
+                EntityType<?> entity = EntityType.byString(entityId).orElse(null);
+                if (entity == null) {
+                    LOGGER.warn("mob_dna/{}: unknown entity '{}', skipped", file, entityId);
+                    continue;
                 }
+
+                //名前空間を省略したら、このmodのケミカルとして扱う
+                ResourceLocation chemRL = chemicalId.contains(":") ? ResourceLocation.parse(chemicalId) : MekanismGeneticEngineering.rl(chemicalId);
+                //ケミカルの登録は「見つからないと空のケミカルを返す」ので、存在するかを先に確かめる
+                Holder<Chemical> chemical = MekanismAPI.CHEMICAL_REGISTRY.getHolder(chemRL).orElse(null);
+                if (chemical == null || chemical.value().isEmptyType()) {
+                    LOGGER.warn("mob_dna/{}: unknown chemical '{}', skipped", file, chemicalId);
+                    continue;
+                }
+                CUSTOM_MAPPINGS.put(entity, chemical);
             } catch (Exception e) {
-                continue;
-            }
-
-            Chemical chem = MekanismAPI.CHEMICAL_REGISTRY.get(chemRL);
-
-            if (entity != null && chem != null) {
-                CUSTOM_MAPPINGS.put(entity, MekanismAPI.CHEMICAL_REGISTRY.wrapAsHolder(chem));
+                LOGGER.warn("mob_dna/{}: invalid json ({}), skipped", file, e.getMessage());
             }
         }
     }

@@ -127,6 +127,7 @@ public class ModRecipeProvider extends RecipeProvider {
         DropsReproductionRecipeProvider.buildRecipes(recipeOutput);
         StructuralRestorationSynthesisRecipeProvider.buildRecipes(recipeOutput);
         NuclearAcidCentrifugeRecipeProvider.buildRecipes(recipeOutput);
+        RotaryRecipeProvider.buildRecipes(recipeOutput);
     }
 
     private static ResourceLocation id(String name) {

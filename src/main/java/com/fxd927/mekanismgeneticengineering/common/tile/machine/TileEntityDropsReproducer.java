@@ -54,15 +54,11 @@ import java.util.List;
 import static mekanism.api.recipes.cache.CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_OUTPUT_SPACE;
 
 public class TileEntityDropsReproducer extends MGETileEntityProgressMachine<DropsReproductionRecipe> implements IMGESingleRecipeLookupHandler.ChemicalRecipeLookupHandler<DropsReproductionRecipe> {
-    public static final CachedRecipe.OperationTracker.RecipeError NOT_ENOUGH_CHEMICAL_INPUT_ERROR = CachedRecipe.OperationTracker.RecipeError.create();
-    public static final CachedRecipe.OperationTracker.RecipeError NOT_ENOUGH_SPACE_SECOND_OUTPUT_ERROR = CachedRecipe.OperationTracker.RecipeError.create();
     private static final List<CachedRecipe.OperationTracker.RecipeError> TRACKED_ERROR_TYPES = List.of(
             CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_ENERGY,
+            CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_ENERGY_REDUCED_RATE,
             CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_INPUT,
-            NOT_ENOUGH_CHEMICAL_INPUT_ERROR,
-            NOT_ENOUGH_OUTPUT_SPACE,
-            NOT_ENOUGH_SPACE_SECOND_OUTPUT_ERROR,
-
+            CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_OUTPUT_SPACE,
             CachedRecipe.OperationTracker.RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT
     );
     public static final int BASE_TICKS_REQUIRED = 10 * SharedConstants.TICKS_PER_SECOND;
@@ -75,13 +71,13 @@ public class TileEntityDropsReproducer extends MGETileEntityProgressMachine<Drop
     public IChemicalTank inputTank;
 
     private MachineEnergyContainer<TileEntityDropsReproducer> energyContainer;
-    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getInput", docPlaceholder = "input slot")
+    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getInputItem", docPlaceholder = "input slot")
     ChemicalInventorySlot inputSlot;
-    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getOutput", docPlaceholder = "output slot")
+    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getFirstOutput", docPlaceholder = "first output slot")
     OutputInventorySlot firstOutputSlot;
-    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getOutput", docPlaceholder = "output slot")
+    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getSecondOutput", docPlaceholder = "second output slot")
     OutputInventorySlot secondOutputSlot;
-    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getOutput", docPlaceholder = "output slot")
+    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getThirdOutput", docPlaceholder = "third output slot")
     OutputInventorySlot thirdOutputSlot;
     @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerIInventorySlotWrapper.class, methodNames = "getEnergyItem", docPlaceholder = "energy slot")
     EnergyInventorySlot energySlot;
@@ -95,7 +91,7 @@ public class TileEntityDropsReproducer extends MGETileEntityProgressMachine<Drop
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM);
 
-        inputHandler = InputHelper.getInputHandler(inputTank, NOT_ENOUGH_CHEMICAL_INPUT_ERROR);
+        inputHandler = InputHelper.getInputHandler(inputTank, CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_INPUT);
         outputHandler = MGEOutputHelper.getOutputHandler(firstOutputSlot, NOT_ENOUGH_OUTPUT_SPACE, secondOutputSlot, NOT_ENOUGH_OUTPUT_SPACE, thirdOutputSlot, NOT_ENOUGH_OUTPUT_SPACE);
     }
 
@@ -121,9 +117,12 @@ public class TileEntityDropsReproducer extends MGETileEntityProgressMachine<Drop
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
         builder.addSlot(inputSlot = ChemicalInventorySlot.fill(inputTank, recipeCacheListener, 8, 65))
                 .tracksWarnings(slot -> slot.warning(WarningTracker.WarningType.NO_MATCHING_RECIPE, getWarningCheck(CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_INPUT)));
-        builder.addSlot(firstOutputSlot = OutputInventorySlot.at(recipeCacheUnpauseListener, 100, 35));
-        builder.addSlot(secondOutputSlot = OutputInventorySlot.at(recipeCacheUnpauseListener, 118, 35));
-        builder.addSlot(thirdOutputSlot = OutputInventorySlot.at(recipeCacheUnpauseListener, 136, 35));
+        builder.addSlot(firstOutputSlot = OutputInventorySlot.at(recipeCacheUnpauseListener, 100, 35))
+                .tracksWarnings(slot -> slot.warning(WarningTracker.WarningType.NO_SPACE_IN_OUTPUT, getWarningCheck(CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_OUTPUT_SPACE)));
+        builder.addSlot(secondOutputSlot = OutputInventorySlot.at(recipeCacheUnpauseListener, 118, 35))
+                .tracksWarnings(slot -> slot.warning(WarningTracker.WarningType.NO_SPACE_IN_OUTPUT, getWarningCheck(CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_OUTPUT_SPACE)));
+        builder.addSlot(thirdOutputSlot = OutputInventorySlot.at(recipeCacheUnpauseListener, 136, 35))
+                .tracksWarnings(slot -> slot.warning(WarningTracker.WarningType.NO_SPACE_IN_OUTPUT, getWarningCheck(CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_OUTPUT_SPACE)));
         builder.addSlot(energySlot = EnergyInventorySlot.fillOrConvert(energyContainer, this::getLevel, listener, 153, 7));
         inputSlot.setSlotOverlay(SlotOverlay.MINUS);
         return builder.build();

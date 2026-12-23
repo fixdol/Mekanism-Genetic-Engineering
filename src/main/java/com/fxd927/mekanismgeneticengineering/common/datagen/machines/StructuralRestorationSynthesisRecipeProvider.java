@@ -431,5 +431,29 @@ public class StructuralRestorationSynthesisRecipeProvider {
                 IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.INTELLIGENCE_GENE, 200),
                 new ChemicalStack(MGEChemicals.ZOMBIFIED_PIGLIN_DNA.get().getAsHolder(), 100)
         ).build(recipeOutput, ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, basePath + "zombified_piglin_dna"));
+
+        StructuralRestorationSynthesisRecipeBuilder.structural_restoration_synthesis(
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.TRANSPORTATION_GENE, 150),
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.COLD_RESISTANCE_GENE, 150),
+                new ChemicalStack(MGEChemicals.LLAMA_DNA.get().getAsHolder(), 100)
+        ).build(recipeOutput, ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, basePath + "llama_dna"));
+
+        StructuralRestorationSynthesisRecipeBuilder.structural_restoration_synthesis(
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.MILK_PRODUCTION_GENE, 100),
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.COLORFUL_GENE, 100),
+                new ChemicalStack(MGEChemicals.MOOSHROOM_DNA.get().getAsHolder(), 100)
+        ).build(recipeOutput, ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, basePath + "mooshroom_dna"));
+
+        StructuralRestorationSynthesisRecipeBuilder.structural_restoration_synthesis(
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.COLD_RESISTANCE_GENE, 200),
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.SMELL_GENE, 200),
+                new ChemicalStack(MGEChemicals.POLAR_BEAR_DNA.get().getAsHolder(), 100)
+        ).build(recipeOutput, ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, basePath + "polar_bear_dna"));
+
+        StructuralRestorationSynthesisRecipeBuilder.structural_restoration_synthesis(
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.EVILNESS_GENE, 240),
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.INTELLIGENCE_GENE, 240),
+                new ChemicalStack(MGEChemicals.VINDICATOR_DNA.get().getAsHolder(), 100)
+        ).build(recipeOutput, ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, basePath + "vindicator_dna"));
     }
 }

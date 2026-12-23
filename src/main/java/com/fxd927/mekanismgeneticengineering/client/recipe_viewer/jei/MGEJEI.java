@@ -1,5 +1,7 @@
 package com.fxd927.mekanismgeneticengineering.client.recipe_viewer.jei;
 
+import com.fxd927.mekanismgeneticengineering.common.registries.MGEBlocks;
+import com.fxd927.mekanismgeneticengineering.common.registries.MGEItems;
 import com.fxd927.mekanismgeneticengineering.client.recipe_viewer.jei.machine.ChemicalToTriChemicalRecipeCategory;
 import com.fxd927.mekanismgeneticengineering.client.recipe_viewer.jei.machine.ChemicalToTriItemRecipeCategory;
 import com.fxd927.mekanismgeneticengineering.client.recipe_viewer.jei.machine.ItemChemicalChemicalToChemicalRecipeCategory;
@@ -84,6 +86,19 @@ public class MGEJEI implements IModPlugin {
             }
             return new RecipeType<>(r.id(), r.recipeClass());
         });
+    }
+
+    /**
+     * エネルギーやケミカルを持てるアイテム（機械、注射器）を、中身ごとに別のアイテムとして JEI に見せる。
+     * Mekanism の MekanismJEI#registerItemSubtypes と同じ。これがないと定義だけあって呼ばれていなかった。
+     */
+    @Override
+    public void registerItemSubtypes(@NotNull ISubtypeRegistration registry) {
+        if (!shouldLoad()) {
+            return;
+        }
+        registerItemSubtypes(registry, MGEItems.ITEMS.getEntries());
+        registerItemSubtypes(registry, MGEBlocks.BLOCKS.getSecondaryEntries());
     }
 
     @Override

@@ -1,7 +1,7 @@
 package com.fxd927.mekanismgeneticengineering.common.config;
 
+import com.fxd927.mekanismgeneticengineering.common.MekanismGeneticEngineering;
 import mekanism.api.tier.ITier;
-import mekanism.common.Mekanism;
 import mekanism.common.config.IConfigTranslation;
 import mekanism.common.config.MekanismConfigTranslations;
 import mekanism.common.config.TranslationPreset;
@@ -21,7 +21,9 @@ public enum MGEConfigTranslations implements IConfigTranslation {
     ENERGY_USAGE_GENE_ANALYZER(TranslationPreset.ENERGY_USAGE, "Gene Analyzer"),
     ENERGY_STORAGE_GENE_ANALYZER(TranslationPreset.ENERGY_STORAGE, "Gene Analyzer"),
     ENERGY_USAGE_STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE(TranslationPreset.ENERGY_USAGE, "Structural Restoration Synthesis Machine"),
-    ENERGY_STORAGE_STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE(TranslationPreset.ENERGY_STORAGE, "Structural Restoration Synthesis Machine");
+    ENERGY_STORAGE_STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE(TranslationPreset.ENERGY_STORAGE, "Structural Restoration Synthesis Machine"),
+    ENERGY_USAGE_DROPS_REPRODUCER(TranslationPreset.ENERGY_USAGE, "Drops Reproducer"),
+    ENERGY_STORAGE_DROPS_REPRODUCER(TranslationPreset.ENERGY_STORAGE, "Drops Reproducer");
 
     private final String key;
     private final String title;
@@ -46,7 +48,8 @@ public enum MGEConfigTranslations implements IConfigTranslation {
     }
 
     MGEConfigTranslations(String path, String title, String tooltip, @Nullable String button) {
-        this.key = Util.makeDescriptionId("configuration", Mekanism.rl(path));
+        //Mekanism の名前空間ではなく、このmodの名前空間に置く（configuration.mekanismgeneticengineering.〇〇）
+        this.key = Util.makeDescriptionId("configuration", MekanismGeneticEngineering.rl(path));
         this.title = title;
         this.tooltip = tooltip;
         this.button = button;

@@ -42,9 +42,8 @@ public class MGEBlocks {
                             .addBasic(TileEntityNuclearAcidCentrifuge.MAX_CHEMICAL)
                             .build()
                     ).addAttachmentOnlyContainers(ContainerType.ITEM, () -> MGEItemSlotsBuilder.builder()
+                            //機械側のスロットと同じ並び：アイテム入力、出力タンクから抜くスロット、エネルギー
                             .addInput(MGERecipeType.NUCLEAR_ACID_CENTRIFUGE, MGETripleInputRecipeCache::containsInputA)
-                            .addChemicalFillSlot(0)
-                            .addChemicalFillSlot(1)
                             .addChemicalDrainSlot(2)
                             .addEnergy()
                             .build()
@@ -65,10 +64,8 @@ public class MGEBlocks {
                             .addBasic(TileEntityGeneAnalyzer.MAX_CHEMICAL)
                             .build()
                     ).addAttachmentOnlyContainers(ContainerType.ITEM, () -> MGEItemSlotsBuilder.builder()
+                            //機械側のスロットと同じ並び：入力タンクに入れるスロット、エネルギー
                             .addChemicalFillSlot(0)
-                            .addChemicalFillSlot(1)
-                            .addChemicalFillSlot(2)
-                            .addChemicalDrainSlot(3)
                             .addEnergy()
                             .build()
                     )
@@ -88,9 +85,7 @@ public class MGEBlocks {
                             .addBasic(TileEntityStructuralRestorationSynthesisMachine.MAX_CHEMICAL)
                             .build()
                     ).addAttachmentOnlyContainers(ContainerType.ITEM, () -> MGEItemSlotsBuilder.builder()
-                            .addChemicalFillSlot(0)
-                            .addChemicalFillSlot(1)
-                            .addChemicalFillSlot(2)
+                            //機械側のスロットと同じ並び：出力タンクから抜くスロット、エネルギー
                             .addChemicalDrainSlot(3)
                             .addEnergy()
                             .build()
@@ -105,14 +100,13 @@ public class MGEBlocks {
                     )
             ).forItemHolder(holder -> holder
                     .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> MGEChemicalTanksBuilder.builder()
+                            //機械側のタンクは DNA の入力タンク1つだけ
                             .addBasic(TileEntityDropsReproducer.MAX_CHEMICAL, MGERecipeType.DROPS_REPRODUCTION, MGEInputRecipeCache.SingleChemical::containsInput)
-                            .addBasic(TileEntityDropsReproducer.MAX_CHEMICAL)
                             .build()
                     ).addAttachmentOnlyContainers(ContainerType.ITEM, () -> MGEItemSlotsBuilder.builder()
+                            //機械側のスロットと同じ並び：入力タンクに入れるスロット、出力3つ、エネルギー
                             .addChemicalFillSlot(0)
-                            .addChemicalFillSlot(1)
-                            .addChemicalFillSlot(2)
-                            .addChemicalDrainSlot(3)
+                            .addOutput(3)
                             .addEnergy()
                             .build()
                     )

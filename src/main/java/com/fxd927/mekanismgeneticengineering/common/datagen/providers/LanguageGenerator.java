@@ -1,6 +1,7 @@
 package com.fxd927.mekanismgeneticengineering.common.datagen.providers;
 
 import com.fxd927.mekanismgeneticengineering.common.MekanismGeneticEngineering;
+import com.fxd927.mekanismgeneticengineering.common.config.MGEConfigTranslations;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
@@ -124,15 +125,24 @@ public class LanguageGenerator extends LanguageProvider {
         add("container.mekanismgeneticengineering.gene_analyzer", "Gene Analyzer");
         add("container.mekanismgeneticengineering.nuclear_acid_centrifuge", "Nuclear Acid Centrifuge");
         add("container.mekanismgeneticengineering.structural_restoration_synthesis_machine", "Structural Restoration Synthesis Machine");
-        add("description.mekanismgeneticengineering.drop_reproducer", "");
+        add("description.mekanismgeneticengineering.drop_reproducer", "Reproduces the items a mob drops from its DNA. Some items only come out by chance.");
         add("description.mekanismgeneticengineering.gene_analyzer", "This machine can analyze DNA and extract specific genes.");
-        add("description.mekanismgeneticengineering.nuclear_acid_centrifuge", "");
-        add("description.mekanismgeneticengineering.structural_restoration_synthesis_machine", "");
+        add("description.mekanismgeneticengineering.nuclear_acid_centrifuge", "Extracts a mob's DNA from the items it drops, using phenol and chloroform.");
+        add("description.mekanismgeneticengineering.structural_restoration_synthesis_machine", "Combines up to three genes to rebuild a mob's DNA.");
         add("item.mekanismgeneticengineering.coal_tar", "Coal Tar");
         add("item.mekanismgeneticengineering.chloroform_bucket", "Chloroform Bucket");
         add("item.mekanismgeneticengineering.methane_bucket", "Methane Bucket");
         add("item.mekanismgeneticengineering.phenol_bucket", "Phenol Bucket");
         add("item.mekanismgeneticengineering.syringe", "Syringe");
+
+        //設定（コンフィグ）の項目名と説明（Mekanism の BaseLanguageProvider#addConfigs と同じ）
+        for (MGEConfigTranslations translation : MGEConfigTranslations.values()) {
+            add(translation.getTranslationKey(), translation.title());
+            add(translation.getTranslationKey() + ".tooltip", translation.tooltip());
+            if (translation.button() != null) {
+                add(translation.getTranslationKey() + ".button", translation.button());
+            }
+        }
     }
 
     public static class JAJP extends LanguageProvider {
@@ -254,15 +264,28 @@ public class LanguageGenerator extends LanguageProvider {
             add("container.mekanismgeneticengineering.gene_analyzer", "遺伝子解析装置");
             add("container.mekanismgeneticengineering.nuclear_acid_centrifuge", "核酸遠心分離機");
             add("container.mekanismgeneticengineering.structural_restoration_synthesis_machine", "構造修復合成機");
-            add("description.mekanismgeneticengineering.drop_reproducer", "");
+            add("description.mekanismgeneticengineering.drop_reproducer", "ドロップ生成機は、生き物のDNAから、その生き物が落とすアイテムを作り出す装置です。一部のアイテムは確率でしか出ません。");
             add("description.mekanismgeneticengineering.gene_analyzer", "遺伝子解析装置は、DNAを分析して遺伝子を抽出する装置です。");
-            add("description.mekanismgeneticengineering.nuclear_acid_centrifuge", "核酸遠心分離機は、DNAを分離して純度を高める装置です。");
-            add("description.mekanismgeneticengineering.structural_restoration_synthesis_machine", "");
+            add("description.mekanismgeneticengineering.nuclear_acid_centrifuge", "核酸遠心分離機は、フェノールとクロロホルムを使って、生き物の素材からDNAを取り出す装置です。");
+            add("description.mekanismgeneticengineering.structural_restoration_synthesis_machine", "構造修復合成機は、最大3種類の遺伝子を組み合わせて、生き物のDNAを組み立て直す装置です。");
             add("item.mekanismgeneticengineering.coal_tar", "コールタール");
             add("item.mekanismgeneticengineering.chloroform_bucket", "クロロホルム入りのバケツ");
             add("item.mekanismgeneticengineering.methane_bucket", "メタン入りのバケツ");
             add("item.mekanismgeneticengineering.phenol_bucket", "フェノール入りのバケツ");
             add("item.mekanismgeneticengineering.syringe", "注射器");
+
+            //設定（コンフィグ）の項目名と説明
+            addEnergyConfig(MGEConfigTranslations.ENERGY_USAGE_NUCLEAR_ACID_CENTRIFUGE, MGEConfigTranslations.ENERGY_STORAGE_NUCLEAR_ACID_CENTRIFUGE, "核酸遠心分離機");
+            addEnergyConfig(MGEConfigTranslations.ENERGY_USAGE_GENE_ANALYZER, MGEConfigTranslations.ENERGY_STORAGE_GENE_ANALYZER, "遺伝子解析装置");
+            addEnergyConfig(MGEConfigTranslations.ENERGY_USAGE_STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE, MGEConfigTranslations.ENERGY_STORAGE_STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE, "構造修復合成機");
+            addEnergyConfig(MGEConfigTranslations.ENERGY_USAGE_DROPS_REPRODUCER, MGEConfigTranslations.ENERGY_STORAGE_DROPS_REPRODUCER, "ドロップ生成機");
+        }
+
+        private void addEnergyConfig(MGEConfigTranslations usage, MGEConfigTranslations storage, String machine) {
+            add(usage.getTranslationKey(), machine + "の消費電力");
+            add(usage.getTranslationKey() + ".tooltip", machine + "が1tickの処理に使うエネルギー（J）。");
+            add(storage.getTranslationKey(), machine + "の蓄電量");
+            add(storage.getTranslationKey() + ".tooltip", machine + "が蓄えられるエネルギーの上限（J）。");
         }
     }
 }

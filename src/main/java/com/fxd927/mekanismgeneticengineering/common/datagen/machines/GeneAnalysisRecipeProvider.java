@@ -431,5 +431,29 @@ public class GeneAnalysisRecipeProvider {
                 new ChemicalStack(MGEChemicals.HOT_RESISTANCE_GENE.get().getAsHolder(), 200),
                 new ChemicalStack(MGEChemicals.INTELLIGENCE_GENE.get().getAsHolder(), 200)
         ).build(recipeOutput, ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, basePath + "zombified_piglin_dna"));
+
+        GeneAnalysisRecipeBuilder.gene_analysis(
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.LLAMA_DNA, 100),
+                new ChemicalStack(MGEChemicals.TRANSPORTATION_GENE.get().getAsHolder(), 150),
+                new ChemicalStack(MGEChemicals.COLD_RESISTANCE_GENE.get().getAsHolder(), 150)
+        ).build(recipeOutput, ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, basePath + "llama_dna"));
+
+        GeneAnalysisRecipeBuilder.gene_analysis(
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.MOOSHROOM_DNA, 100),
+                new ChemicalStack(MGEChemicals.MILK_PRODUCTION_GENE.get().getAsHolder(), 100),
+                new ChemicalStack(MGEChemicals.COLORFUL_GENE.get().getAsHolder(), 100)
+        ).build(recipeOutput, ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, basePath + "mooshroom_dna"));
+
+        GeneAnalysisRecipeBuilder.gene_analysis(
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.POLAR_BEAR_DNA, 100),
+                new ChemicalStack(MGEChemicals.COLD_RESISTANCE_GENE.get().getAsHolder(), 200),
+                new ChemicalStack(MGEChemicals.SMELL_GENE.get().getAsHolder(), 200)
+        ).build(recipeOutput, ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, basePath + "polar_bear_dna"));
+
+        GeneAnalysisRecipeBuilder.gene_analysis(
+                IngredientCreatorAccess.chemicalStack().fromHolder(MGEChemicals.VINDICATOR_DNA, 100),
+                new ChemicalStack(MGEChemicals.EVILNESS_GENE.get().getAsHolder(), 240),
+                new ChemicalStack(MGEChemicals.INTELLIGENCE_GENE.get().getAsHolder(), 240)
+        ).build(recipeOutput, ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, basePath + "vindicator_dna"));
     }
 }

@@ -32,6 +32,8 @@ import mekanism.common.integration.computer.SpecialComputerMethodWrapper;
 import mekanism.common.integration.computer.annotation.ComputerMethod;
 import mekanism.common.integration.computer.annotation.WrappingComputerMethod;
 import mekanism.common.integration.computer.computercraft.ComputerConstants;
+import mekanism.common.inventory.container.sync.SyncableLong;
+import mekanism.common.inventory.container.MekanismContainer;
 import mekanism.common.inventory.container.slot.ContainerSlotType;
 import mekanism.common.inventory.container.slot.SlotOverlay;
 import mekanism.common.inventory.slot.EnergyInventorySlot;
@@ -56,29 +58,26 @@ import java.util.List;
 
 public class TileEntityNuclearAcidCentrifuge extends MGETileEntityProgressMachine<ItemChemicalChemicalToChemicalRecipe> implements
         IMGETripleRecipeLookupHandler.ItemDoubleChemicalRecipeLookupHandler<ItemChemicalChemicalToChemicalRecipe> {
-    public static final CachedRecipe.OperationTracker.RecipeError NOT_ENOUGH_ITEM_INPUT_ERROR = CachedRecipe.OperationTracker.RecipeError.create();
-    public static final CachedRecipe.OperationTracker.RecipeError NOT_ENOUGH_CHEMICAL_INPUT_ERROR = CachedRecipe.OperationTracker.RecipeError.create();
-    public static final CachedRecipe.OperationTracker.RecipeError NOT_ENOUGH_SPACE_ITEM_OUTPUT_ERROR = CachedRecipe.OperationTracker.RecipeError.create();
-    public static final CachedRecipe.OperationTracker.RecipeError NOT_ENOUGH_SPACE_GAS_OUTPUT_ERROR = CachedRecipe.OperationTracker.RecipeError.create();
     private static final List<CachedRecipe.OperationTracker.RecipeError> TRACKED_ERROR_TYPES = List.of(
             CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_ENERGY,
-            NOT_ENOUGH_ITEM_INPUT_ERROR,
-            NOT_ENOUGH_CHEMICAL_INPUT_ERROR,
-            NOT_ENOUGH_SPACE_ITEM_OUTPUT_ERROR,
-            NOT_ENOUGH_SPACE_GAS_OUTPUT_ERROR,
+            CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_ENERGY_REDUCED_RATE,
+            CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_INPUT,
+            CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_LEFT_INPUT,
+            CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_RIGHT_INPUT,
+            CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_OUTPUT_SPACE,
             CachedRecipe.OperationTracker.RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT
     );
     public static final long MAX_CHEMICAL = 10L * FluidType.BUCKET_VOLUME;
     public static final int BASE_TICKS_REQUIRED = SharedConstants.TICKS_PER_SECOND;
 
-    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerChemicalTankWrapper.class, methodNames = {"getInputGas", "getInputGasCapacity", "getInputGasNeeded",
-            "getFirstInputGasFilledPercentage"}, docPlaceholder = "gas input")
+    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerChemicalTankWrapper.class, methodNames = {"getLeftInput", "getLeftInputCapacity", "getLeftInputNeeded",
+            "getLeftInputFilledPercentage"}, docPlaceholder = "left input tank")
     public IChemicalTank firstInputGasTank;
-    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerChemicalTankWrapper.class, methodNames = {"getOutputGas", "getOutputGasCapacity", "getOutputGasNeeded",
-            "getSecondOutputGasFilledPercentage"}, docPlaceholder = "gas input")
+    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerChemicalTankWrapper.class, methodNames = {"getRightInput", "getRightInputCapacity", "getRightInputNeeded",
+            "getRightInputFilledPercentage"}, docPlaceholder = "right input tank")
     public IChemicalTank secondInputGasTank;
-    @WrappingComputerMethod(wrapper =SpecialComputerMethodWrapper.ComputerChemicalTankWrapper.class, methodNames = {"getOutput", "getOutputCapacity", "getOutputNeeded",
-            "getOutputFilledPercentage"}, docPlaceholder = "output (center) tank")
+    @WrappingComputerMethod(wrapper = SpecialComputerMethodWrapper.ComputerChemicalTankWrapper.class, methodNames = {"getOutput", "getOutputCapacity", "getOutputNeeded",
+            "getOutputFilledPercentage"}, docPlaceholder = "output tank")
     public IChemicalTank outputTank;
 
     private long clientEnergyUsed = 0L;
@@ -121,9 +120,9 @@ public class TileEntityNuclearAcidCentrifuge extends MGETileEntityProgressMachin
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.CHEMICAL)
                 .setCanTankEject(tank -> tank == outputTank);
 
-        itemInputHandler = InputHelper.getInputHandler(inputSlot, NOT_ENOUGH_ITEM_INPUT_ERROR);
-        gasFirstInputHandler = InputHelper.getInputHandler(firstInputGasTank, NOT_ENOUGH_CHEMICAL_INPUT_ERROR);
-        gasSecondInputHandler = InputHelper.getInputHandler(secondInputGasTank, NOT_ENOUGH_CHEMICAL_INPUT_ERROR);
+        itemInputHandler = InputHelper.getInputHandler(inputSlot, CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_INPUT);
+        gasFirstInputHandler = InputHelper.getInputHandler(firstInputGasTank, CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_LEFT_INPUT);
+        gasSecondInputHandler = InputHelper.getInputHandler(secondInputGasTank, CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_RIGHT_INPUT);
         outputHandler = OutputHelper.getOutputHandler(outputTank, CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_OUTPUT_SPACE);
     }
 
@@ -151,7 +150,7 @@ public class TileEntityNuclearAcidCentrifuge extends MGETileEntityProgressMachin
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
         builder.addSlot(inputSlot = InputInventorySlot.at(item -> containsRecipeABC(item, firstInputGasTank.getStack(), secondInputGasTank.getStack()), this::containsRecipeA,
                         recipeCacheListener, 54, 40))
-                .tracksWarnings(slot -> slot.warning(WarningTracker.WarningType.NO_MATCHING_RECIPE, getWarningCheck(NOT_ENOUGH_ITEM_INPUT_ERROR)));
+                .tracksWarnings(slot -> slot.warning(WarningTracker.WarningType.NO_MATCHING_RECIPE, getWarningCheck(CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_INPUT)));
         builder.addSlot(outputSlot = ChemicalInventorySlot.drain(outputTank, listener, 154, 56));
         builder.addSlot(energySlot = EnergyInventorySlot.fillOrConvert(energyContainer, this::getLevel, listener, 154, 14));
         outputSlot.setSlotType(ContainerSlotType.OUTPUT);
@@ -206,5 +205,14 @@ public class TileEntityNuclearAcidCentrifuge extends MGETileEntityProgressMachin
 
     public MachineEnergyContainer<TileEntityNuclearAcidCentrifuge> getEnergyContainer() {
         return energyContainer;
+    }
+
+    /**
+     * 消費電力をクライアントに送る。これがないと、GUI のエネルギータブの使用量が常に 0 になる。
+     */
+    @Override
+    public void addContainerTrackers(MekanismContainer container) {
+        super.addContainerTrackers(container);
+        container.track(SyncableLong.create(this::getEnergyUsed, value -> clientEnergyUsed = value));
     }
 }

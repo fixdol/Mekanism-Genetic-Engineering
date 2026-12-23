@@ -43,9 +43,9 @@ public class MGEBlockTypes {
             .build();
 
     public static final MGEMachine<TileEntityDropsReproducer> DROPS_REPRODUCER = MGEMachine.MGEMachineBuilder
-            .createMGEMachine(() -> MGETileEntityTypes.DROPS_REPRODUCER, MGELang.DESCRIPTION_STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE)
+            .createMGEMachine(() -> MGETileEntityTypes.DROPS_REPRODUCER, MGELang.DESCRIPTION_DROP_REPRODUCER)
             .withGui(() -> MGEContainerTypes.DROPS_REPRODUCER)
-            .withEnergyConfig(MGEConfig.mgeUsage.structuralRestorationSynthesisMachine, MGEConfig.mgeStorage.structuralRestorationSynthesisMachine)
+            .withEnergyConfig(MGEConfig.mgeUsage.dropsReproducer, MGEConfig.mgeStorage.dropsReproducer)
             .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
             .withCustomShape(MGEBlockShapes.DROPS_REPRODUCER)
             .with(AttributeHasBounding.ABOVE_ONLY)

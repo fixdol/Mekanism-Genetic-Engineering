@@ -13,6 +13,7 @@ public class MGEStorageConfig extends BaseMekanismConfig {
     public final CachedLongValue nuclearAcidCentrifuge;
     public final CachedLongValue geneAnalyzer;
     public final CachedLongValue structuralRestorationSynthesisMachine;
+    public final CachedLongValue dropsReproducer;
 
     MGEStorageConfig() {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -22,6 +23,8 @@ public class MGEStorageConfig extends BaseMekanismConfig {
         geneAnalyzer = CachedLongValue.definedMin(this, builder, MGEConfigTranslations.ENERGY_STORAGE_GENE_ANALYZER, "geneAnalyzer",
                 80_000L, 1);
         structuralRestorationSynthesisMachine = CachedLongValue.definedMin(this, builder, MGEConfigTranslations.ENERGY_STORAGE_STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE, "structuralRestorationSynthesisMachine",
+                80_000L, 1);
+        dropsReproducer = CachedLongValue.definedMin(this, builder, MGEConfigTranslations.ENERGY_STORAGE_DROPS_REPRODUCER, "dropsReproducer",
                 80_000L, 1);
 
         configSpec = builder.build();
