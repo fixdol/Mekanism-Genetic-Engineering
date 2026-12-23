@@ -2,6 +2,7 @@ package com.fxd927.mekanismgeneticengineering.common.registries;
 
 import com.fxd927.mekanismgeneticengineering.common.MGELang;
 import com.fxd927.mekanismgeneticengineering.common.config.MGEConfig;
+import com.fxd927.mekanismgeneticengineering.common.content.blocktype.MGEBlockShapes;
 import com.fxd927.mekanismgeneticengineering.common.content.blocktype.MGEMachine;
 import com.fxd927.mekanismgeneticengineering.common.tile.machine.TileEntityDropsReproducer;
 import com.fxd927.mekanismgeneticengineering.common.tile.machine.TileEntityGeneAnalyzer;
@@ -35,6 +36,7 @@ public class MGEBlockTypes {
             .withGui(() -> MGEContainerTypes.STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE)
             .withEnergyConfig(MGEConfig.mgeUsage.structuralRestorationSynthesisMachine, MGEConfig.mgeStorage.structuralRestorationSynthesisMachine)
             .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
+            .withCustomShape(MGEBlockShapes.STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE)
             .withComputerSupport("structuralRestorationSynthesis")
             .build();
 
