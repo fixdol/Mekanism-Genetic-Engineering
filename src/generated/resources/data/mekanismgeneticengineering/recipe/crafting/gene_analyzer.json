@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "mekanism:network_reader"
+    },
+    "R": {
+      "tag": "c:ingots/refined_obsidian"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "T": {
+      "item": "mekanism:basic_chemical_tank"
+    },
+    "U": {
+      "tag": "c:circuits/ultimate"
+    }
+  },
+  "pattern": [
+    "RNR",
+    "USU",
+    "RTR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanismgeneticengineering:gene_analyzer"
+  }
+}

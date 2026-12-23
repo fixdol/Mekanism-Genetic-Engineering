@@ -4,6 +4,7 @@ import com.fxd927.mekanismgeneticengineering.client.gui.machine.GuiDropsReproduc
 import com.fxd927.mekanismgeneticengineering.client.gui.machine.GuiGeneAnalyzer;
 import com.fxd927.mekanismgeneticengineering.client.gui.machine.GuiNuclearAcidCentrifuge;
 import com.fxd927.mekanismgeneticengineering.client.gui.machine.GuiStructuralRestorationSynthesisMachine;
+import com.fxd927.mekanismgeneticengineering.common.registries.MGEBlocks;
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEContainerTypes;
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEFluids;
 import mekanism.client.ClientRegistrationUtil;
@@ -53,5 +54,6 @@ public class MGEClientRegistration {
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         ClientRegistrationUtil.registerFluidExtensions(event, MGEFluids.FLUIDS);
+        ClientRegistrationUtil.registerBlockExtensions(event, MGEBlocks.BLOCKS);
     }
 }

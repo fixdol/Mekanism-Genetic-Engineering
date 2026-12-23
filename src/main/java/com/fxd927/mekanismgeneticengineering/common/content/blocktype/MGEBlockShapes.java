@@ -16,6 +16,7 @@ public class MGEBlockShapes {
 
     public static final VoxelShape[] STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
     public static final VoxelShape[] NUCLEAR_ACID_CENTRIFUGE = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
+    public static final VoxelShape[] DROPS_REPRODUCER = new VoxelShape[EnumUtils.HORIZONTAL_DIRECTIONS.length];
 
     static {
         VoxelShapeUtils.setShape(VoxelShapeUtils.combine(
@@ -51,5 +52,20 @@ public class MGEBlockShapes {
                 box(9, 12.5, 12.5, 10.5, 13.5, 13.5), // pipeChloroformA
                 box(9, 12.5, 10, 10, 13.5, 12.5) // pipeChloroformB
         ), NUCLEAR_ACID_CENTRIFUGE);
+
+        VoxelShapeUtils.setShape(VoxelShapeUtils.combine(
+                box(0, 0, 0, 16, 4, 16), // base
+                box(1, 4, 1, 15, 14, 15), // body
+                box(4, 4, 0, 12, 12, 1), // portItemFront
+                box(4, 4, 15, 12, 12, 16), // portEnergy
+                box(4, 14, 4, 12, 28, 12), // dnaColumn
+                box(1, 14, 1, 3, 28, 3), // pillarNW
+                box(13, 14, 1, 15, 28, 3), // pillarNE
+                box(1, 14, 13, 3, 28, 15), // pillarSW
+                box(13, 14, 13, 15, 28, 15), // pillarSE
+                box(1, 28, 1, 15, 30, 15), // topPlate
+                box(0, 4, 4, 1, 12, 12), // portGasWest
+                box(15, 4, 4, 16, 12, 12) // portGasEast
+        ), DROPS_REPRODUCER);
     }
 }

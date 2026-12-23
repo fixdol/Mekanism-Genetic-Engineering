@@ -581,7 +581,7 @@
   "textures": {
     "bottom": "mekanism:block/bottom",
     "m": "mekanismgeneticengineering:block/models/nuclear_acid_centrifuge",
-    "particle": "mekanismgeneticengineering:block/models/nuclear_acid_centrifuge",
+    "particle": "mekanism:block/steel_casing",
     "port": "mekanism:block/models/ports",
     "port_led": "mekanism:block/models/ports_led"
   }

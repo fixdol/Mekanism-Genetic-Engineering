@@ -1306,6 +1306,7 @@
       "textures": {
         "bottom": "mekanism:block/bottom",
         "m": "mekanismgeneticengineering:block/models/structural_restoration_synthesis_machine",
+        "particle": "mekanism:block/steel_casing",
         "port": "mekanism:block/models/ports",
         "port_led": "mekanism:block/models/ports_led"
       }
@@ -1475,6 +1476,6 @@
   ],
   "loader": "neoforge:composite",
   "textures": {
-    "particle": "mekanismgeneticengineering:block/models/structural_restoration_synthesis_machine"
+    "particle": "mekanism:block/steel_casing"
   }
 }

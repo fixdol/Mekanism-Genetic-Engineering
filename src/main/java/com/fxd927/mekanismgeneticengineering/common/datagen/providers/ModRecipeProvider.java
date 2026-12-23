@@ -2,8 +2,12 @@ package com.fxd927.mekanismgeneticengineering.common.datagen.providers;
 
 import com.fxd927.mekanismgeneticengineering.common.MekanismGeneticEngineering;
 import com.fxd927.mekanismgeneticengineering.common.datagen.machines.*;
+import com.fxd927.mekanismgeneticengineering.common.registries.MGEBlocks;
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEItems;
+import mekanism.common.registries.MekanismBlocks;
 import mekanism.common.registries.MekanismItems;
+import mekanism.common.tags.MekanismTags;
+import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
@@ -13,6 +17,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.concurrent.CompletableFuture;
+
+import static org.openjdk.nashorn.internal.runtime.Debug.id;
 
 public class ModRecipeProvider extends RecipeProvider {
     public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
@@ -49,18 +55,52 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron", has(Items.IRON_INGOT))
                 .save(recipeOutput);
 
-        //ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MSBlocks.RADIATION_IRRADIATOR.get().asItem())
-          //      .pattern("CSC")
-            //    .pattern("_X_")
-              //  .pattern("CAC")
-                //.define('A', MekanismItems.POLONIUM_PELLET.get())
-                //.define('S', MekanismBlocks.LASER.get())
-                //.define('C', MSItems.HIGH_QUALITY_CONCRETE_CLUMP.get())
-                //.define('X', MekanismBlocks.STEEL_CASING.asItem())
-                //.define('_', MekanismItems.ULTIMATE_CONTROL_CIRCUIT)
-                //.unlockedBy("has_steel_casing", has(MekanismBlocks.STEEL_CASING.asItem()))
-                //.save(recipeOutput);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MGEBlocks.GENE_ANALYZER)
+                .pattern("RNR")
+                .pattern("USU")
+                .pattern("RTR")
+                .define('R', MekanismTags.Items.INGOTS_REFINED_OBSIDIAN)
+                .define('U', MekanismTags.Items.CIRCUITS_ULTIMATE)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .define('N', MekanismItems.NETWORK_READER)
+                .define('T', MekanismBlocks.BASIC_CHEMICAL_TANK)
+                .unlockedBy("has_steel_casing", InventoryChangeTrigger.TriggerInstance.hasItems(MekanismBlocks.STEEL_CASING))
+                .save(recipeOutput, id("gene_analyzer"));
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MGEBlocks.STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE)
+                .pattern("TTT")
+                .pattern("USU")
+                .pattern("RAR")
+                .define('T', MekanismBlocks.BASIC_CHEMICAL_TANK)
+                .define('U', MekanismTags.Items.CIRCUITS_ULTIMATE)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .define('R', MekanismTags.Items.INGOTS_REFINED_OBSIDIAN)
+                .define('A', MekanismTags.Items.ALLOYS_ATOMIC)
+                .unlockedBy("has_steel_casing", InventoryChangeTrigger.TriggerInstance.hasItems(MekanismBlocks.STEEL_CASING))
+                .save(recipeOutput, id("structural_restoration_synthesis_machine"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MGEBlocks.NUCLEAR_ACID_CENTRIFUGE)
+                .pattern("AEA")
+                .pattern("TST")
+                .pattern("AEA")
+                .define('A', MekanismTags.Items.ALLOYS_REINFORCED)
+                .define('E', MekanismTags.Items.CIRCUITS_ELITE)
+                .define('T', MekanismBlocks.BASIC_CHEMICAL_TANK)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .unlockedBy("has_steel_casing", InventoryChangeTrigger.TriggerInstance.hasItems(MekanismBlocks.STEEL_CASING))
+                .save(recipeOutput, id("nuclear_acid_centrifuge"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MGEBlocks.DROPS_REPRODUCER)
+                .pattern("HUH")
+                .pattern("PSP")
+                .pattern("HTH")
+                .define('H', MekanismItems.HDPE_SHEET)
+                .define('U', MekanismTags.Items.CIRCUITS_ULTIMATE)
+                .define('P', MekanismTags.Items.PELLETS_POLONIUM)
+                .define('S', MekanismBlocks.STEEL_CASING)
+                .define('T', MekanismBlocks.BASIC_CHEMICAL_TANK)
+                .unlockedBy("has_polonium_pellet", InventoryChangeTrigger.TriggerInstance.hasItems(MekanismItems.POLONIUM_PELLET))
+                .save(recipeOutput, id("drops_reproducer"));
 
         SimpleCookingRecipeBuilder.smelting(
                         Ingredient.of(MekanismItems.COAL_DUST.get()),
@@ -87,5 +127,9 @@ public class ModRecipeProvider extends RecipeProvider {
         DropsReproductionRecipeProvider.buildRecipes(recipeOutput);
         StructuralRestorationSynthesisRecipeProvider.buildRecipes(recipeOutput);
         NuclearAcidCentrifugeRecipeProvider.buildRecipes(recipeOutput);
+    }
+
+    private static ResourceLocation id(String name) {
+        return ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, "crafting/" + name);
     }
 }

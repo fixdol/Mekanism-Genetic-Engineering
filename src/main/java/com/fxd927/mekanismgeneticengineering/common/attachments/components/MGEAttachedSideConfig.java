@@ -57,7 +57,7 @@ public record MGEAttachedSideConfig(Map<TransmissionType, AttachedSideConfig.Lig
             Map<RelativeSide, DataType> sideConfig = new EnumMap<>(RelativeSide.class);
             sideConfig.put(RelativeSide.RIGHT, DataType.OUTPUT_1);
             sideConfig.put(RelativeSide.FRONT, DataType.OUTPUT_2);
-            sideConfig.put(RelativeSide.TOP, DataType.OUTPUT);
+            sideConfig.put(RelativeSide.LEFT, DataType.OUTPUT);
             sideConfig.put(RelativeSide.BACK, DataType.ENERGY);
             return new AttachedSideConfig.LightConfigInfo(sideConfig, true);
         });

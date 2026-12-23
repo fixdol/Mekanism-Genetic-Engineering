@@ -3,6 +3,7 @@ package com.fxd927.mekanismgeneticengineering.common.datagen.providers;
 import com.fxd927.mekanismgeneticengineering.common.MekanismGeneticEngineering;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockModelProvider;
 import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
@@ -11,6 +12,7 @@ public final class MGEMachineModels {
 
     private static final ResourceLocation PORTS = ResourceLocation.fromNamespaceAndPath("mekanism", "block/models/ports");
     private static final ResourceLocation PORTS_LED = ResourceLocation.fromNamespaceAndPath("mekanism", "block/models/ports_led");
+    private static final ResourceLocation STEEL_CASING = ResourceLocation.fromNamespaceAndPath("mekanism", "block/steel_casing");
     private static final ResourceLocation BOTTOM = ResourceLocation.fromNamespaceAndPath("mekanism", "block/bottom");
 
     private MGEMachineModels() {
@@ -24,14 +26,12 @@ public final class MGEMachineModels {
         return structuralRestorationSynthesisMachine(models, "structural_restoration_synthesis_machine_active", true);
     }
 
-    /**
-     * 構造修復合成機。active のときは、タンクの液体と天板のランプが光るテクスチャに切り替わり、明るさ15で発光する。
-     */
     private static BlockModelBuilder structuralRestorationSynthesisMachine(BlockModelProvider models, String name, boolean active) {
         ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, "block/models/structural_restoration_synthesis_machine");
 
         BlockModelBuilder cutout = models.nested();
         cutout.renderType("minecraft:cutout");
+        cutout.texture("particle", STEEL_CASING);
         cutout.texture("m", texture);
         cutout.texture("port", PORTS);
         cutout.texture("port_led", PORTS_LED);
@@ -296,14 +296,11 @@ public final class MGEMachineModels {
         return composite(models, name, texture, cutout, translucent);
     }
 
-    /**
-     * 核酸遠心分離機。不透明な部品だけなので composite にはせず、稼働中も同じモデルを使う。
-     */
     public static BlockModelBuilder nuclearAcidCentrifuge(BlockModelProvider models) {
         ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, "block/models/nuclear_acid_centrifuge");
         BlockModelBuilder model = models.withExistingParent("nuclear_acid_centrifuge", "block/block");
         model.renderType("minecraft:cutout");
-        model.texture("particle", texture);
+        model.texture("particle", STEEL_CASING);
         model.texture("m", texture);
         model.texture("port", PORTS);
         model.texture("port_led", PORTS_LED);
@@ -414,12 +411,181 @@ public final class MGEMachineModels {
         return model;
     }
 
-    /**
-     * 不透明部分（cutout）とガラス（translucent）を1つのモデルにまとめる。
-     */
+    public static BlockModelBuilder dropsReproducer(BlockModelProvider models) {
+        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, "block/models/drops_reproducer");
+        BlockModelBuilder model = models.withExistingParent("drops_reproducer", "block/block");
+        model.renderType("minecraft:cutout");
+        model.ao(false);
+        model.texture("particle", STEEL_CASING);
+        model.texture("m", texture);
+        model.texture("port", PORTS);
+        model.texture("port_led", PORTS_LED);
+        model.texture("bottom", BOTTOM);
+
+        //base
+        model.element()
+                .from(0F, 0F, 0F)
+                .to(16F, 4F, 16F)
+                .face(Direction.NORTH).uvs(0F, 0F, 4F, 1F).texture("#m").cullface(Direction.NORTH).end()
+                .face(Direction.EAST).uvs(0F, 0F, 4F, 1F).texture("#m").cullface(Direction.EAST).end()
+                .face(Direction.SOUTH).uvs(0F, 0F, 4F, 1F).texture("#m").cullface(Direction.SOUTH).end()
+                .face(Direction.WEST).uvs(0F, 0F, 4F, 1F).texture("#m").cullface(Direction.WEST).end()
+                .face(Direction.UP).uvs(4F, 0F, 8F, 4F).texture("#m").end()
+                .face(Direction.DOWN).uvs(0F, 0F, 16F, 16F).texture("#bottom").cullface(Direction.DOWN).end()
+                .end();
+        //body
+        model.element()
+                .from(1F, 4F, 1F)
+                .to(15F, 14F, 15F)
+                .face(Direction.NORTH).uvs(0F, 1F, 3.5F, 3.5F).texture("#m").end()
+                .face(Direction.EAST).uvs(0F, 3.5F, 3.5F, 6F).texture("#m").end()
+                .face(Direction.SOUTH).uvs(8F, 0F, 11.5F, 2.5F).texture("#m").end()
+                .face(Direction.WEST).uvs(0F, 3.5F, 3.5F, 6F).texture("#m").end()
+                .face(Direction.UP).uvs(4F, 4F, 7.5F, 7.5F).texture("#m").end()
+                .end();
+        //portItemFront
+        model.element()
+                .from(4F, 4F, 0F)
+                .to(12F, 12F, 1F)
+                .face(Direction.NORTH).uvs(0F, 0F, 8F, 8F).texture("#port").cullface(Direction.NORTH).end()
+                .face(Direction.EAST).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .face(Direction.SOUTH).uvs(0F, 8F, 8F, 16F).texture("#port").end()
+                .face(Direction.WEST).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .face(Direction.UP).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .face(Direction.DOWN).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .end();
+        //portItemFrontLED
+        model.element()
+                .from(4F, 4F, 0F)
+                .to(12F, 12F, 0F)
+                .emissivity(15, 15)
+                .face(Direction.NORTH).uvs(0F, 0F, 8F, 8F).texture("#port_led").cullface(Direction.NORTH).end()
+                .end();
+        //portEnergy
+        model.element()
+                .from(4F, 4F, 15F)
+                .to(12F, 12F, 16F)
+                .face(Direction.EAST).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .face(Direction.SOUTH).uvs(0F, 0F, 8F, 8F).texture("#port").cullface(Direction.SOUTH).end()
+                .face(Direction.WEST).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .end();
+        //portEnergyLED
+        model.element()
+                .from(4F, 4F, 16F)
+                .to(12F, 12F, 16F)
+                .emissivity(15, 15)
+                .face(Direction.SOUTH).uvs(8F, 8F, 16F, 16F).texture("#port_led").cullface(Direction.SOUTH).end()
+                .end();
+        //dnaColumn
+        model.element()
+                .from(4F, 14F, 4F)
+                .to(12F, 28F, 12F)
+                .face(Direction.NORTH).uvs(0F, 6F, 2F, 9.5F).texture("#m").end()
+                .face(Direction.EAST).uvs(0F, 6F, 2F, 9.5F).texture("#m").end()
+                .face(Direction.SOUTH).uvs(0F, 6F, 2F, 9.5F).texture("#m").end()
+                .face(Direction.WEST).uvs(0F, 6F, 2F, 9.5F).texture("#m").end()
+                .end();
+        //pillarNW
+        model.element()
+                .from(1F, 14F, 1F)
+                .to(3F, 28F, 3F)
+                .face(Direction.NORTH).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.EAST).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.SOUTH).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.WEST).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .end();
+        //pillarNE
+        model.element()
+                .from(13F, 14F, 1F)
+                .to(15F, 28F, 3F)
+                .face(Direction.NORTH).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.EAST).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.SOUTH).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.WEST).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .end();
+        //pillarSW
+        model.element()
+                .from(1F, 14F, 13F)
+                .to(3F, 28F, 15F)
+                .face(Direction.NORTH).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.EAST).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.SOUTH).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.WEST).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .end();
+        //pillarSE
+        model.element()
+                .from(13F, 14F, 13F)
+                .to(15F, 28F, 15F)
+                .face(Direction.NORTH).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.EAST).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.SOUTH).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .face(Direction.WEST).uvs(4F, 7.5F, 4.5F, 11F).texture("#m").end()
+                .end();
+        //topPlate
+        model.element()
+                .from(1F, 28F, 1F)
+                .to(15F, 30F, 15F)
+                .face(Direction.NORTH).uvs(5F, 7.5F, 8.5F, 8F).texture("#m").end()
+                .face(Direction.EAST).uvs(5F, 7.5F, 8.5F, 8F).texture("#m").end()
+                .face(Direction.SOUTH).uvs(5F, 7.5F, 8.5F, 8F).texture("#m").end()
+                .face(Direction.WEST).uvs(5F, 7.5F, 8.5F, 8F).texture("#m").end()
+                .face(Direction.UP).uvs(5F, 8.25F, 8.5F, 11.75F).texture("#m").end()
+                .face(Direction.DOWN).uvs(8.5F, 8.25F, 12F, 11.75F).texture("#m").end()
+                .end();
+        //portGasWest
+        model.element()
+                .from(0F, 4F, 4F)
+                .to(1F, 12F, 12F)
+                .face(Direction.NORTH).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .face(Direction.EAST).uvs(0F, 8F, 8F, 16F).texture("#port").end()
+                .face(Direction.SOUTH).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .face(Direction.WEST).uvs(0F, 0F, 8F, 8F).texture("#port").cullface(Direction.WEST).end()
+                .face(Direction.UP).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .face(Direction.DOWN).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .end();
+        //portGasWestLED
+        model.element()
+                .from(0F, 4F, 4F)
+                .to(0F, 12F, 12F)
+                .emissivity(15, 15)
+                .face(Direction.WEST).uvs(0F, 0F, 8F, 8F).texture("#port_led").cullface(Direction.WEST).end()
+                .end();
+        //portGasEast
+        model.element()
+                .from(15F, 4F, 4F)
+                .to(16F, 12F, 12F)
+                .face(Direction.NORTH).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .face(Direction.EAST).uvs(0F, 0F, 8F, 8F).texture("#port").cullface(Direction.EAST).end()
+                .face(Direction.SOUTH).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .face(Direction.WEST).uvs(0F, 8F, 8F, 16F).texture("#port").end()
+                .face(Direction.UP).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .face(Direction.DOWN).uvs(0F, 0F, 1F, 8F).texture("#port").end()
+                .end();
+        //portGasEastLED
+        model.element()
+                .from(16F, 4F, 4F)
+                .to(16F, 12F, 12F)
+                .emissivity(15, 15)
+                .face(Direction.EAST).uvs(0F, 0F, 8F, 8F).texture("#port_led").cullface(Direction.EAST).end()
+                .end();
+
+        model.transforms()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75F, 45F, 0F).translation(0F, 2.5F, 1.25F).scale(0.375F, 0.375F, 0.375F).end()
+                .transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND).rotation(75F, 45F, 0F).translation(0F, 2.5F, 1.25F).scale(0.375F, 0.375F, 0.375F).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0F, 45F, 0F).scale(0.4F, 0.4F, 0.4F).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0F, 225F, 0F).scale(0.4F, 0.4F, 0.4F).end()
+                .transform(ItemDisplayContext.GROUND).translation(0F, 3F, 0F).scale(0.25F, 0.25F, 0.25F).end()
+                .transform(ItemDisplayContext.GUI).rotation(30F, 225F, 0F).translation(0F, -2.5F, 0F).scale(0.43F, 0.43F, 0.43F).end()
+                .transform(ItemDisplayContext.HEAD).translation(0F, 14F, 0F).end()
+                .transform(ItemDisplayContext.FIXED).translation(0F, -3.75F, 0F).scale(0.5F, 0.5F, 0.5F).end()
+                .end();
+        return model;
+    }
+
+
     private static BlockModelBuilder composite(BlockModelProvider models, String name, ResourceLocation texture, BlockModelBuilder cutout, BlockModelBuilder translucent) {
         BlockModelBuilder model = models.withExistingParent(name, "block/block");
-        model.texture("particle", texture);
+        model.texture("particle", STEEL_CASING);
         model.customLoader(CompositeModelBuilder::begin)
                 .child("cutout", cutout)
                 .child("translucent", translucent)

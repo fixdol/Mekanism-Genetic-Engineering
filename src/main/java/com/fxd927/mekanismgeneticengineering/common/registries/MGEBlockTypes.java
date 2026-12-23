@@ -8,6 +8,7 @@ import com.fxd927.mekanismgeneticengineering.common.tile.machine.TileEntityDrops
 import com.fxd927.mekanismgeneticengineering.common.tile.machine.TileEntityGeneAnalyzer;
 import com.fxd927.mekanismgeneticengineering.common.tile.machine.TileEntityNuclearAcidCentrifuge;
 import com.fxd927.mekanismgeneticengineering.common.tile.machine.TileEntityStructuralRestorationSynthesisMachine;
+import mekanism.common.block.attribute.AttributeHasBounding;
 import mekanism.common.lib.transmitter.TransmissionType;
 
 public class MGEBlockTypes {
@@ -46,6 +47,8 @@ public class MGEBlockTypes {
             .withGui(() -> MGEContainerTypes.DROPS_REPRODUCER)
             .withEnergyConfig(MGEConfig.mgeUsage.structuralRestorationSynthesisMachine, MGEConfig.mgeStorage.structuralRestorationSynthesisMachine)
             .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
+            .withCustomShape(MGEBlockShapes.DROPS_REPRODUCER)
+            .with(AttributeHasBounding.ABOVE_ONLY)
             .withComputerSupport("dropsReproducer")
             .build();
 }

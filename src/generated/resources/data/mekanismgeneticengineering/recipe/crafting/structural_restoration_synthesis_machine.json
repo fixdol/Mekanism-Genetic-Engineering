@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "mekanism:alloys/atomic"
+    },
+    "R": {
+      "tag": "c:ingots/refined_obsidian"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    },
+    "T": {
+      "item": "mekanism:basic_chemical_tank"
+    },
+    "U": {
+      "tag": "c:circuits/ultimate"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "USU",
+    "RAR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mekanismgeneticengineering:structural_restoration_synthesis_machine"
+  }
+}
