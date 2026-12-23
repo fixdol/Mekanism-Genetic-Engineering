@@ -21,6 +21,7 @@ public class MGEBlockTypes {
             .withEnergyConfig(MGEConfig.mgeUsage.nuclearAcidCentrifuge, MGEConfig.mgeStorage.nuclearAcidCentrifuge)
             .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
             .withComputerSupport("nuclearAcidCentrifuge")
+            .withCustomShape(MGEBlockShapes.NUCLEAR_ACID_CENTRIFUGE)
             .build();
 
     public static final MGEMachine<TileEntityGeneAnalyzer> GENE_ANALYZER = MGEMachine.MGEMachineBuilder

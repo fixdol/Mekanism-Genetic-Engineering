@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=east": {
+      "model": "mekanismgeneticengineering:block/nuclear_acid_centrifuge",
+      "y": 90
+    },
+    "active=false,facing=north": {
+      "model": "mekanismgeneticengineering:block/nuclear_acid_centrifuge"
+    },
+    "active=false,facing=south": {
+      "model": "mekanismgeneticengineering:block/nuclear_acid_centrifuge",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "mekanismgeneticengineering:block/nuclear_acid_centrifuge",
+      "y": 270
+    },
+    "active=true,facing=east": {
+      "model": "mekanismgeneticengineering:block/nuclear_acid_centrifuge",
+      "y": 90
+    },
+    "active=true,facing=north": {
+      "model": "mekanismgeneticengineering:block/nuclear_acid_centrifuge"
+    },
+    "active=true,facing=south": {
+      "model": "mekanismgeneticengineering:block/nuclear_acid_centrifuge",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "mekanismgeneticengineering:block/nuclear_acid_centrifuge",
+      "y": 270
+    }
+  }
+}

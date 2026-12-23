@@ -31,6 +31,7 @@ public class MGEBlockStateProvider extends BlockStateProvider {
         machine(MGEBlocks.STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE.get(),
                 MGEMachineModels.structuralRestorationSynthesisMachine(models()),
                 MGEMachineModels.structuralRestorationSynthesisMachineActive(models()));
+        machine(MGEBlocks.NUCLEAR_ACID_CENTRIFUGE.get(),MGEMachineModels.nuclearAcidCentrifuge(models()));
         fluidBlock(MGEFluids.METHANE.getBlock());
         fluidBlock(MGEFluids.PHENOL.getBlock());
         fluidBlock(MGEFluids.CHLOROFORM.getBlock());
@@ -46,6 +47,10 @@ public class MGEBlockStateProvider extends BlockStateProvider {
                         .build(),
                 BlockStateHelper.FLUID_LOGGED);
         simpleBlockItem(block, inactive);
+    }
+
+    private void machine(Block block, ModelFile model) {
+        machine(block, model, null);
     }
 
     private void cubeMachineWithBackPort(Block block) {
