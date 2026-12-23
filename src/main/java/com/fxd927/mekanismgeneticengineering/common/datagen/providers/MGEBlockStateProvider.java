@@ -17,6 +17,7 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 public class MGEBlockStateProvider extends BlockStateProvider {
+    private static final ResourceLocation LIQUID_PARTICLE = ResourceLocation.fromNamespaceAndPath("mekanism", "liquid/liquid");
     private static final ResourceLocation PORT = ResourceLocation.fromNamespaceAndPath("mekanism", "block/models/ports");
     private static final ResourceLocation PORT_LED = ResourceLocation.fromNamespaceAndPath("mekanism", "block/models/ports_led");
 
@@ -27,6 +28,24 @@ public class MGEBlockStateProvider extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
         cubeMachineWithBackPort(MGEBlocks.GENE_ANALYZER.get());
+        machine(MGEBlocks.STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE.get(),
+                MGEMachineModels.structuralRestorationSynthesisMachine(models()),
+                MGEMachineModels.structuralRestorationSynthesisMachineActive(models()));
+        fluidBlock(MGEFluids.METHANE.getBlock());
+        fluidBlock(MGEFluids.PHENOL.getBlock());
+        fluidBlock(MGEFluids.CHLOROFORM.getBlock());
+    }
+
+    private void machine(Block block, ModelFile inactiveModel, ModelFile activeModel) {
+        ModelFile inactive = inactiveModel;
+        ModelFile active = activeModel == null ? inactive : activeModel;
+        boolean hasActiveModel = activeModel != null;
+        getVariantBuilder(block).forAllStatesExcept(state -> ConfiguredModel.builder()
+                        .modelFile(hasActiveModel && Attribute.isActive(state) ? active : inactive)
+                        .rotationY(((int) Attribute.getFacing(state).toYRot() + 180) % 360)
+                        .build(),
+                BlockStateHelper.FLUID_LOGGED);
+        simpleBlockItem(block, inactive);
     }
 
     private void cubeMachineWithBackPort(Block block) {
@@ -45,7 +64,6 @@ public class MGEBlockStateProvider extends BlockStateProvider {
         inactive.texture("port", PORT);
         inactive.texture("port_led", PORT_LED);
 
-        //本体（子モデルで elements を書くと親の立方体が消えるので自分で書く）
         inactive.element()
                 .from(0F, 0F, 0F)
                 .to(16F, 16F, 16F)
@@ -57,7 +75,6 @@ public class MGEBlockStateProvider extends BlockStateProvider {
                 .face(Direction.EAST).texture("#east").cullface(Direction.EAST).end()
                 .end();
 
-        //背面ポートの枠（背面から1px外に出す。同じ面に置くとちらつく）
         inactive.element()
                 .from(4F, 4F, 16F)
                 .to(12F, 12F, 17F)
@@ -68,12 +85,11 @@ public class MGEBlockStateProvider extends BlockStateProvider {
                 .face(Direction.DOWN).uvs(0F, 0F, 8F, 1F).texture("#port").end()
                 .end();
 
-        //背面ポートの LED（明るさ15）
         inactive.element()
                 .from(5F, 5F, 17F)
                 .to(11F, 11F, 17F)
                 .emissivity(15, 15)
-                .face(Direction.SOUTH).uvs(1F, 1F, 7F, 7F).texture("#port_led").end()
+                .face(Direction.SOUTH).uvs(9F, 9F, 15F, 15F).texture("#port_led").end()
                 .end();
 
         BlockModelBuilder active = models().withExistingParent(name + "_active", modLoc("block/" + name));
@@ -85,6 +101,25 @@ public class MGEBlockStateProvider extends BlockStateProvider {
                         .build(),
                 BlockStateHelper.FLUID_LOGGED);
         simpleBlockItem(block, inactive);
+    }
+
+    private void cubeMachine(Block block) {
+        String name = name(block);
+        String folder = "block/" + name + "/";
+        ModelFile inactive = models().cube(name, modLoc(folder + "bottom"), modLoc(folder + "top"), modLoc(folder + "front"),
+                modLoc(folder + "back"), modLoc(folder + "side"), modLoc(folder + "side")).texture("particle", modLoc(folder + "side"));
+        ModelFile active = models().cube(name + "_active", modLoc(folder + "bottom"), modLoc(folder + "top"), modLoc(folder + "front_active"),
+                modLoc(folder + "back"), modLoc(folder + "side"), modLoc(folder + "side")).texture("particle", modLoc(folder + "side"));
+        getVariantBuilder(block).forAllStatesExcept(state -> ConfiguredModel.builder()
+                        .modelFile(Attribute.isActive(state) ? active : inactive)
+                        .rotationY(((int) Attribute.getFacing(state).toYRot() + 180) % 360)
+                        .build(),
+                BlockStateHelper.FLUID_LOGGED);
+        simpleBlockItem(block, inactive);
+    }
+
+    private void fluidBlock(Block block) {
+        simpleBlock(block, models().getBuilder(name(block)).texture("particle", LIQUID_PARTICLE));
     }
 
     private static String name(Block block) {

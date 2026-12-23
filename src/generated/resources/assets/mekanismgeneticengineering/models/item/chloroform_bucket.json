@@ -1,6 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mekanismgeneticengineering:item/chloroform_bucket"
-  }
+  "parent": "neoforge:item/bucket",
+  "fluid": "mekanismgeneticengineering:chloroform",
+  "loader": "neoforge:fluid_container"
 }

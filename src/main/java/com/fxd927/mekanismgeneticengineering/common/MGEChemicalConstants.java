@@ -4,9 +4,9 @@ import mekanism.common.base.IChemicalConstant;
 
 public enum MGEChemicalConstants implements IChemicalConstant {
 
-    METHANE("methane", 0xFFFFFFFF, 0, 20.28F, 70.85F),
-    CHLOROFORM("chloroform", 0xFF6CE2FF, 0, 90.19F, 1_141),
-    PHENOL("phenol", 0xFF6CE2FF, 0, 90.19F, 1_141);
+    METHANE("methane", 0xFFE4EEF5, 0, 111.65F, 422.62F),
+    CHLOROFORM("chloroform", 0xFFF2E48A, 0, 334.33F, 1_489),
+    PHENOL("phenol", 0xFFF6DDD6, 0, 454.85F, 1_070);
 
     private final String name;
     private final int color;

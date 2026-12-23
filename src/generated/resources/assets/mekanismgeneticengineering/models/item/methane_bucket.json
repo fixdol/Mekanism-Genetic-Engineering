@@ -1,6 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mekanismgeneticengineering:item/methane_bucket"
-  }
+  "parent": "neoforge:item/bucket",
+  "fluid": "mekanismgeneticengineering:methane",
+  "loader": "neoforge:fluid_container"
 }

@@ -16,6 +16,9 @@ public class LanguageGenerator extends LanguageProvider {
         add("block.mekanismgeneticengineering.gene_analyzer", "Gene Analyzer");
         add("block.mekanismgeneticengineering.nuclear_acid_centrifuge", "Nuclear Acid Centrifuge");
         add("block.mekanismgeneticengineering.structural_restoration_synthesis_machine", "Structural Restoration Synthesis Machine");
+        add("block.mekanismgeneticengineering.chloroform_bucket", "Chloroform Bucket");
+        add("block.mekanismgeneticengineering.methane_bucket", "Methane Bucket");
+        add("block.mekanismgeneticengineering.phenol_bucket", "Phenol Bucket");
         add("chemical.mekanismgeneticengineering.methane", "Methane");
         add("chemical.mekanismgeneticengineering.chloroform", "Chloroform");
         add("chemical.mekanismgeneticengineering.phenol", "Phenol");
@@ -121,8 +124,10 @@ public class LanguageGenerator extends LanguageProvider {
         add("container.mekanismgeneticengineering.gene_analyzer", "Gene Analyzer");
         add("container.mekanismgeneticengineering.nuclear_acid_centrifuge", "Nuclear Acid Centrifuge");
         add("container.mekanismgeneticengineering.structural_restoration_synthesis_machine", "Structural Restoration Synthesis Machine");
+        add("description.mekanismgeneticengineering.drop_reproducer", "");
         add("description.mekanismgeneticengineering.gene_analyzer", "This machine can analyze DNA and extract specific genes.");
         add("description.mekanismgeneticengineering.nuclear_acid_centrifuge", "");
+        add("description.mekanismgeneticengineering.structural_restoration_synthesis_machine", "");
         add("item.mekanismgeneticengineering.coal_tar", "Coal Tar");
         add("item.mekanismgeneticengineering.chloroform_bucket", "Chloroform Bucket");
         add("item.mekanismgeneticengineering.methane_bucket", "Methane Bucket");
@@ -141,6 +146,9 @@ public class LanguageGenerator extends LanguageProvider {
             add("block.mekanismgeneticengineering.gene_analyzer", "遺伝子解析装置");
             add("block.mekanismgeneticengineering.nuclear_acid_centrifuge", "核酸遠心分離機");
             add("block.mekanismgeneticengineering.structural_restoration_synthesis_machine", "構造修復合成機");
+            add("block.mekanismgeneticengineering.chloroform_bucket", "クロロホルム入りバケツ");
+            add("block.mekanismgeneticengineering.methane_bucket", "メタン入りバケツ");
+            add("block.mekanismgeneticengineering.phenol_bucket", "フェノール入りバケツ");
             add("chemical.mekanismgeneticengineering.methane", "メタン");
             add("chemical.mekanismgeneticengineering.chloroform", "クロロホルム");
             add("chemical.mekanismgeneticengineering.phenol", "フェノール");
@@ -246,8 +254,10 @@ public class LanguageGenerator extends LanguageProvider {
             add("container.mekanismgeneticengineering.gene_analyzer", "遺伝子解析装置");
             add("container.mekanismgeneticengineering.nuclear_acid_centrifuge", "核酸遠心分離機");
             add("container.mekanismgeneticengineering.structural_restoration_synthesis_machine", "構造修復合成機");
+            add("description.mekanismgeneticengineering.drop_reproducer", "");
             add("description.mekanismgeneticengineering.gene_analyzer", "遺伝子解析装置は、DNAを分析して遺伝子を抽出する装置です。");
             add("description.mekanismgeneticengineering.nuclear_acid_centrifuge", "核酸遠心分離機は、DNAを分離して純度を高める装置です。");
+            add("description.mekanismgeneticengineering.structural_restoration_synthesis_machine", "");
             add("item.mekanismgeneticengineering.coal_tar", "コールタール");
             add("item.mekanismgeneticengineering.chloroform_bucket", "クロロホルム入りのバケツ");
             add("item.mekanismgeneticengineering.methane_bucket", "メタン入りのバケツ");

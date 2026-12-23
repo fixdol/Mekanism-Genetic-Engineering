@@ -12,7 +12,7 @@ public class MGECreativeTabs {
     public static final CreativeTabDeferredRegister CREATIVE_TABS = new CreativeTabDeferredRegister(MekanismGeneticEngineering.MODID);
 
     public static final MekanismDeferredHolder<CreativeModeTab, CreativeModeTab> MEKANISM_GENETIC_ENGINEERING = CREATIVE_TABS.registerMain(MGELang.MEKANISM_GENETIC_ENGINEERING,
-            MGEItems.SYRINGE, builder ->
+            MGEBlocks.STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE.getItemHolder(), builder ->
                     builder.withTabsBefore(MekanismCreativeTabs.MEKANISM.getId())
                             .displayItems((displayParameters, output) -> {
                                 CreativeTabDeferredRegister.addToDisplay(MGEItems.ITEMS, output);

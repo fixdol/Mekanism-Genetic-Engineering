@@ -1,6 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mekanismgeneticengineering:item/phenol_bucket"
-  }
+  "parent": "neoforge:item/bucket",
+  "fluid": "mekanismgeneticengineering:phenol",
+  "loader": "neoforge:fluid_container"
 }

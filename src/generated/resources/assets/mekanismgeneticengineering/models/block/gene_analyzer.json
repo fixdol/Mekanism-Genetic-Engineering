@@ -1,10 +1,139 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#down"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#east"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#north"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#south"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#up"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#west"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#port",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#port",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            8.0
+          ]
+        },
+        "south": {
+          "texture": "#port",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#port",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#port",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            8.0
+          ]
+        }
+      },
+      "from": [
+        4,
+        4,
+        16
+      ],
+      "to": [
+        12,
+        12,
+        17
+      ]
+    },
+    {
+      "faces": {
+        "south": {
+          "texture": "#port_led",
+          "uv": [
+            9.0,
+            9.0,
+            15.0,
+            15.0
+          ]
+        }
+      },
+      "from": [
+        5,
+        5,
+        17
+      ],
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "to": [
+        11,
+        11,
+        17
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
   "textures": {
     "down": "mekanismgeneticengineering:block/gene_analyzer/bottom",
     "east": "mekanismgeneticengineering:block/gene_analyzer/side",
     "north": "mekanismgeneticengineering:block/gene_analyzer/front",
     "particle": "mekanismgeneticengineering:block/gene_analyzer/side",
+    "port": "mekanism:block/models/ports",
+    "port_led": "mekanism:block/models/ports_led",
     "south": "mekanismgeneticengineering:block/gene_analyzer/back",
     "up": "mekanismgeneticengineering:block/gene_analyzer/top",
     "west": "mekanismgeneticengineering:block/gene_analyzer/side"
