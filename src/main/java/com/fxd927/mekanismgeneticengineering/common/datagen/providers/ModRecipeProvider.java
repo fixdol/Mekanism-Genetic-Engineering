@@ -1,10 +1,7 @@
 package com.fxd927.mekanismgeneticengineering.common.datagen.providers;
 
 import com.fxd927.mekanismgeneticengineering.common.MekanismGeneticEngineering;
-import com.fxd927.mekanismgeneticengineering.common.datagen.machines.ChemicalInfusingRecipeProvider;
-import com.fxd927.mekanismgeneticengineering.common.datagen.machines.DropsReproductionRecipeProvider;
-import com.fxd927.mekanismgeneticengineering.common.datagen.machines.NuclearAcidCentrifugeRecipeProvider;
-import com.fxd927.mekanismgeneticengineering.common.datagen.machines.OxidizingRecipeProvider;
+import com.fxd927.mekanismgeneticengineering.common.datagen.machines.*;
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEItems;
 import mekanism.common.registries.MekanismItems;
 import net.minecraft.core.HolderLookup;
@@ -85,8 +82,10 @@ public class ModRecipeProvider extends RecipeProvider {
 
 
         ChemicalInfusingRecipeProvider.buildRecipes(recipeOutput);
+        GeneAnalysisRecipeProvider.buildRecipes(recipeOutput);
         OxidizingRecipeProvider.buildRecipes(recipeOutput);
         DropsReproductionRecipeProvider.buildRecipes(recipeOutput);
+        StructuralRestorationSynthesisRecipeProvider.buildRecipes(recipeOutput);
         NuclearAcidCentrifugeRecipeProvider.buildRecipes(recipeOutput);
     }
 }

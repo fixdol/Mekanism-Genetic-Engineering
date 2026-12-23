@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:cold_resistance_gene"
+  },
+  "input": {
+    "amount": 100,
+    "chemical": "mekanismgeneticengineering:fox_dna"
+  },
+  "second_output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:jumping_gene"
+  }
+}

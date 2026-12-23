@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 400,
+    "id": "mekanismgeneticengineering:intelligence_gene"
+  },
+  "input": {
+    "amount": 100,
+    "chemical": "mekanismgeneticengineering:enderman_dna"
+  },
+  "second_output": {
+    "amount": 400,
+    "id": "mekanismgeneticengineering:speed_gene"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 160,
+    "id": "mekanismgeneticengineering:bug_gene"
+  },
+  "input": {
+    "amount": 100,
+    "chemical": "mekanismgeneticengineering:spider_dna"
+  },
+  "second_output": {
+    "amount": 160,
+    "id": "mekanismgeneticengineering:night_vision_gene"
+  }
+}

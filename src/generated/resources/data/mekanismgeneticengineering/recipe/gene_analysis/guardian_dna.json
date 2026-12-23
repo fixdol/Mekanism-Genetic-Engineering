@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 300,
+    "id": "mekanismgeneticengineering:underwater_adaptation_gene"
+  },
+  "input": {
+    "amount": 100,
+    "chemical": "mekanismgeneticengineering:guardian_dna"
+  },
+  "second_output": {
+    "amount": 300,
+    "id": "mekanismgeneticengineering:spatial_awareness_gene"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "mekanismgeneticengineering:block/gene_analyzer/bottom",
+    "east": "mekanismgeneticengineering:block/gene_analyzer/side",
+    "north": "mekanismgeneticengineering:block/gene_analyzer/front",
+    "particle": "mekanismgeneticengineering:block/gene_analyzer/side",
+    "south": "mekanismgeneticengineering:block/gene_analyzer/back",
+    "up": "mekanismgeneticengineering:block/gene_analyzer/top",
+    "west": "mekanismgeneticengineering:block/gene_analyzer/side"
+  }
+}

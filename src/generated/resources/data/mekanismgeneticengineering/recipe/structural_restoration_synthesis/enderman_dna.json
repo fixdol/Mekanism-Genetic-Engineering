@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "first_input": {
+    "amount": 400,
+    "chemical": "mekanismgeneticengineering:intelligence_gene"
+  },
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:enderman_dna"
+  },
+  "second_input": {
+    "amount": 400,
+    "chemical": "mekanismgeneticengineering:speed_gene"
+  }
+}

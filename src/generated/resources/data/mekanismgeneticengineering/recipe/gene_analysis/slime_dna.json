@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 160,
+    "id": "mekanismgeneticengineering:multiplication_gene"
+  },
+  "input": {
+    "amount": 100,
+    "chemical": "mekanismgeneticengineering:slime_dna"
+  },
+  "second_output": {
+    "amount": 160,
+    "id": "mekanismgeneticengineering:soft_body_gene"
+  }
+}

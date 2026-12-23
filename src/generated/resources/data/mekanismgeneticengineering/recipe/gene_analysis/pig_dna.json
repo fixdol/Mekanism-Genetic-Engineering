@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:general_environmental_compatibility_gene"
+  },
+  "input": {
+    "amount": 100,
+    "chemical": "mekanismgeneticengineering:pig_dna"
+  },
+  "second_output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:smell_gene"
+  }
+}

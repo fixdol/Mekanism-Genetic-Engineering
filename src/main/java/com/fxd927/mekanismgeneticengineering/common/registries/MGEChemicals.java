@@ -101,7 +101,7 @@ public class MGEChemicals {
     public static final DeferredChemical<Chemical> HOT_RESISTANCE_GENE;
     public static final DeferredChemical<Chemical> INTELLIGENCE_GENE;
     public static final DeferredChemical<Chemical> JUMPING_GENE;
-    public static final DeferredChemical<Chemical> MILK_PRODUCTION_DNA;
+    public static final DeferredChemical<Chemical> MILK_PRODUCTION_GENE;
     public static final DeferredChemical<Chemical> MULTIPLICATION_GENE;
     public static final DeferredChemical<Chemical> NIGHT_VISION_GENE;
     public static final DeferredChemical<Chemical> OVIPAROUS_GENE;
@@ -208,7 +208,7 @@ public class MGEChemicals {
         HOT_RESISTANCE_GENE = CHEMICALS.register("hot_resistance_gene", 0xFC6A6A);
         INTELLIGENCE_GENE = CHEMICALS.register("intelligence_gene", 0x8A50FF);
         JUMPING_GENE = CHEMICALS.register("jumping_gene", 0x55FF00);
-        MILK_PRODUCTION_DNA = CHEMICALS.register("milk_production_gene", 0xFFFFFF);
+        MILK_PRODUCTION_GENE = CHEMICALS.register("milk_production_gene", 0xFFFFFF);
         MULTIPLICATION_GENE = CHEMICALS.register("multiplication_gene", 0x3737FF);
         NIGHT_VISION_GENE = CHEMICALS.register("night_vision_gene", 0x6161FF);
         OVIPAROUS_GENE = CHEMICALS.register("oviparous_gene", 0xB3E5BA);

@@ -1,10 +1,7 @@
 package com.fxd927.mekanismgeneticengineering.common.datagen;
 
 import com.fxd927.mekanismgeneticengineering.common.MekanismGeneticEngineering;
-import com.fxd927.mekanismgeneticengineering.common.datagen.providers.LanguageGenerator;
-import com.fxd927.mekanismgeneticengineering.common.datagen.providers.MGEBlockTagsProvider;
-import com.fxd927.mekanismgeneticengineering.common.datagen.providers.ModLootTableProvider;
-import com.fxd927.mekanismgeneticengineering.common.datagen.providers.ModRecipeProvider;
+import com.fxd927.mekanismgeneticengineering.common.datagen.providers.*;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -23,6 +20,8 @@ public class DataGenerators {
         generator.addProvider(event.includeServer(), new ModRecipeProvider(output, event.getLookupProvider()));
         generator.addProvider(event.includeServer(), new ModLootTableProvider(output, event.getLookupProvider()));
         generator.addProvider(event.includeServer(), new MGEBlockTagsProvider(output, event.getLookupProvider(), existingFileHelper));
+        generator.addProvider(event.includeClient(), new MGEBlockStateProvider(output, existingFileHelper));
+        generator.addProvider(event.includeClient(), new MGEItemModelProvider(output, existingFileHelper));
         //generator.addProvider(event.includeServer(), new AdvancementProvider(output, event.getLookupProvider(), existingFileHelper, List.of(new ModAdvancementProvider())));
         //generator.addProvider(event.includeServer(), new ModDataMapProvider(output, event.getLookupProvider()));
 

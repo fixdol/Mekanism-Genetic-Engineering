@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 1000,
+    "id": "mekanismgeneticengineering:transportation_gene"
+  },
+  "input": {
+    "amount": 100,
+    "chemical": "mekanismgeneticengineering:ravager_dna"
+  },
+  "second_output": {
+    "amount": 1000,
+    "id": "mekanismgeneticengineering:evilness_gene"
+  }
+}

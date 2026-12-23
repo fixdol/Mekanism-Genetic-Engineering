@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 80,
+    "id": "mekanismgeneticengineering:bug_gene"
+  },
+  "input": {
+    "amount": 100,
+    "chemical": "mekanismgeneticengineering:silverfish_dna"
+  },
+  "second_output": {
+    "amount": 80,
+    "id": "mekanismgeneticengineering:multiplication_gene"
+  }
+}

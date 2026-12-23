@@ -1,0 +1,19 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 300,
+    "id": "mekanismgeneticengineering:hardness_gene"
+  },
+  "input": {
+    "amount": 100,
+    "chemical": "mekanismgeneticengineering:shulker_dna"
+  },
+  "second_output": {
+    "amount": 300,
+    "id": "mekanismgeneticengineering:multiplication_gene"
+  },
+  "third_output": {
+    "amount": 300,
+    "id": "mekanismgeneticengineering:the_end_gene"
+  }
+}

@@ -21,9 +21,9 @@ public abstract class BasicTriChemicalToChemicalRecipe extends TriChemicalToChem
     public BasicTriChemicalToChemicalRecipe(ChemicalStackIngredient firstChemicalInput, ChemicalStackIngredient secondChemicalInput, ChemicalStackIngredient thirdChemicalInput, ChemicalStack output,
                                             RecipeType<TriChemicalToChemicalRecipe> recipeType) {
         this.recipeType = Objects.requireNonNull(recipeType, "Recipe type cannot be null");
-        this.firstChemicalInput = Objects.requireNonNull(firstChemicalInput, "Item input cannot be null.");
-        this.secondChemicalInput = Objects.requireNonNull(secondChemicalInput, "First Chemical input cannot be null.");
-        this.thirdChemicalInput = Objects.requireNonNull(thirdChemicalInput, "First Chemical input cannot be null.");
+        this.firstChemicalInput = Objects.requireNonNull(firstChemicalInput, "First Chemical input cannot be null.");
+        this.secondChemicalInput = Objects.requireNonNull(secondChemicalInput, "Second Chemical input cannot be null.");
+        this.thirdChemicalInput = Objects.requireNonNull(thirdChemicalInput, "Third Chemical input cannot be null.");
         Objects.requireNonNull(output, "Output cannot be null.");
         if (output.isEmpty()) {
             throw new IllegalArgumentException("Output cannot be empty.");

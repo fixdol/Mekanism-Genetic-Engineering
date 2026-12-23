@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 40,
+    "id": "mekanismgeneticengineering:general_environmental_compatibility_gene"
+  },
+  "input": {
+    "amount": 100,
+    "chemical": "mekanismgeneticengineering:chicken_dna"
+  },
+  "second_output": {
+    "amount": 40,
+    "id": "mekanismgeneticengineering:oviparous_gene"
+  }
+}

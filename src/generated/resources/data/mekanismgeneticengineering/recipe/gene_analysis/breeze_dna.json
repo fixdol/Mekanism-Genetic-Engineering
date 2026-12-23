@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 300,
+    "id": "mekanismgeneticengineering:speed_gene"
+  },
+  "input": {
+    "amount": 100,
+    "chemical": "mekanismgeneticengineering:breeze_dna"
+  },
+  "second_output": {
+    "amount": 300,
+    "id": "mekanismgeneticengineering:spatial_awareness_gene"
+  }
+}
