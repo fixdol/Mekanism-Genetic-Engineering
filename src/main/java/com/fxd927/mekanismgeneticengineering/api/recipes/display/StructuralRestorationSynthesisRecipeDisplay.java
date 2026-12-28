@@ -10,9 +10,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
-/**
- * 構造修復合成のレシピ本の表示。遺伝子 2〜3 つから DNA。3つ目が無いレシピは thirdIngredient が Empty。
- */
 public record StructuralRestorationSynthesisRecipeDisplay(SlotDisplay firstIngredient, SlotDisplay secondIngredient, SlotDisplay thirdIngredient, SlotDisplay result,
                                                           SlotDisplay craftingStation, float experience) implements MekanismRecipeDisplay {
 

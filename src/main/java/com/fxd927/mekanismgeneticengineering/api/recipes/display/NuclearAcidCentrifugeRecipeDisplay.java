@@ -10,9 +10,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
-/**
- * 核酸遠心分離のレシピ本の表示。アイテム1つとケミカル2つから DNA。
- */
 public record NuclearAcidCentrifugeRecipeDisplay(SlotDisplay itemIngredient, SlotDisplay firstChemicalIngredient, SlotDisplay secondChemicalIngredient, SlotDisplay result,
                                                  SlotDisplay craftingStation, float experience) implements MekanismRecipeDisplay {
 

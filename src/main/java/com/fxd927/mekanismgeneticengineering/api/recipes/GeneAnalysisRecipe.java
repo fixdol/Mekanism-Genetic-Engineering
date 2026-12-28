@@ -30,11 +30,6 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 
-/**
- * 遺伝子解析: DNA（ケミカル1つ）→ 遺伝子（ケミカル最大3つ）。
- * <p>
- * 1.21.1 版の ChemicalToTripleChemicalRecipe + BasicGeneAnalysisRecipe を1つにまとめたもの。
- */
 public class GeneAnalysisRecipe extends ChemicalInputRecipe<GeneAnalysisRecipe.Output, GeneAnalysisBookCategory, GeneAnalysisBookInfo> {
 
     private final ChemicalStackIngredient input;

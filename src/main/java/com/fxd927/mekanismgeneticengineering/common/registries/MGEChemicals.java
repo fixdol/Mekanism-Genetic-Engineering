@@ -10,14 +10,6 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
-/**
- * このmodのケミカル。
- * <p>
- * Mekanism 10.8 からケミカルはデータパックの登録（ワールドごとの登録）になったので、ここにあるのは「名前（ResourceKey）」だけ。
- * 中身（色など）は {@link #bootstrap(GatherDataRegistryEntriesEvent)} が datagen で
- * data/mekanismgeneticengineering/mekanism/chemical/*.json に書き出す。
- * 実際のケミカルが欲しいときは registryAccess から取る（例: {@code level.registryAccess().getOrThrow(MGEChemicals.ALLAY_DNA)}）。
- */
 public class MGEChemicals {
 
     private MGEChemicals() {
@@ -128,9 +120,6 @@ public class MGEChemicals {
         return ResourceKey.create(MekanismRegistries.Keys.CHEMICAL, MekanismGeneticEngineering.rl(name));
     }
 
-    /**
-     * datagen でケミカルの JSON を作る。メインクラスで mod イベントバスに登録している。
-     */
     public static void bootstrap(GatherDataRegistryEntriesEvent event) {
         event.add(MekanismRegistries.Keys.CHEMICAL, context -> {
             for (MGEChemicalConstants constant : MGEChemicalConstants.values()) {
@@ -237,7 +226,6 @@ public class MGEChemicals {
     }
 
     private static void register(BootstrapContext<Chemical> context, ResourceKey<Chemical> key, int rgb) {
-        //1.21.1 版の色は RGB だったので、不透明（0xFF）を足して ARGB にする
         context.register(key, BasicChemical.builder().tint(0xFF000000 | rgb).build());
     }
 }

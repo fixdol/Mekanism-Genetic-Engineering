@@ -1,6 +1,7 @@
 package com.fxd927.mekanismgeneticengineering.client.recipe_viewer.jei;
 
 import com.fxd927.mekanismgeneticengineering.api.recipes.GeneAnalysisRecipe;
+import mekanism.api.chemical.ChemicalStackTemplate;
 import mekanism.api.recipes.ingredients.chemical.display.ChemicalStackSlotDisplay;
 import mekanism.client.gui.element.bar.GuiHorizontalPowerBar;
 import mekanism.client.gui.element.bar.GuiVerticalPowerBar;
@@ -20,10 +21,10 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 
-/**
- * JEI: 遺伝子解析（DNA → 遺伝子3つ）。配置は機械の GUI と同じ。
- */
+import javax.annotation.Nullable;
+
 public class GeneAnalysisRecipeCategory extends HolderRecipeCategory<GeneAnalysisRecipe> {
 
     private final GuiGauge<?> input;
@@ -48,11 +49,11 @@ public class GeneAnalysisRecipeCategory extends HolderRecipeCategory<GeneAnalysi
         GeneAnalysisRecipe recipe = recipeHolder.value();
         initChemical(builder, RecipeIngredientRole.INPUT, input, recipe.getInput().display());
         initChemical(builder, RecipeIngredientRole.OUTPUT, firstOutput, new ChemicalStackSlotDisplay(recipe.getFirstOutput()));
-        if (recipe.getSecondOutput() != null) {
-            initChemical(builder, RecipeIngredientRole.OUTPUT, secondOutput, new ChemicalStackSlotDisplay(recipe.getSecondOutput()));
-        }
-        if (recipe.getThirdOutput() != null) {
-            initChemical(builder, RecipeIngredientRole.OUTPUT, thirdOutput, new ChemicalStackSlotDisplay(recipe.getThirdOutput()));
-        }
+        initChemical(builder, RecipeIngredientRole.OUTPUT, secondOutput, chemicalOrEmpty(recipe.getSecondOutput()));
+        initChemical(builder, RecipeIngredientRole.OUTPUT, thirdOutput, chemicalOrEmpty(recipe.getThirdOutput()));
+    }
+
+    private static SlotDisplay chemicalOrEmpty(@Nullable ChemicalStackTemplate output) {
+        return output == null ? SlotDisplay.Empty.INSTANCE : new ChemicalStackSlotDisplay(output);
     }
 }

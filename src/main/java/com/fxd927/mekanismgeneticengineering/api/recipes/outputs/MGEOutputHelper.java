@@ -16,17 +16,11 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
-/**
- * 出力が3つある機械用の出力処理。Mekanism の OutputHelper の「1つの入れ物」用の処理を3つ組み合わせている。
- */
 public class MGEOutputHelper {
 
     private MGEOutputHelper() {
     }
 
-    /**
-     * 遺伝子解析機: 遺伝子を3つのタンクに入れる。2つ目・3つ目が無いレシピもある。
-     */
     public static IOutputHandler<GeneAnalysisRecipe.Output> getOutputHandler(IChemicalTank firstTank, IChemicalTank secondTank, IChemicalTank thirdTank,
           RecipeError notEnoughSpaceError) {
         IOutputHandler<ChemicalStackTemplate> first = OutputHelper.getOutputHandler(firstTank, notEnoughSpaceError);
@@ -56,10 +50,6 @@ public class MGEOutputHelper {
         };
     }
 
-    /**
-     * ドロップ生成機: 1つ目は必ず、2つ目・3つ目は確率でスロットに入れる。
-     * 空き容量は「確率を無視して全部出た場合」で計算する（Mekanism の精密製材機と同じ考え方）。
-     */
     public static IOutputHandler<DropsReproductionRecipe.ChanceOutput> getOutputHandler(IInventorySlot firstSlot, IInventorySlot secondSlot, IInventorySlot thirdSlot,
           RecipeError notEnoughSpaceError) {
         Objects.requireNonNull(firstSlot, "First slot cannot be null.");
@@ -79,7 +69,6 @@ public class MGEOutputHelper {
                 if (!first.handleOutput(toOutput.getFirstOutput(), operations, transaction)) {
                     return false;
                 }
-                //確率の出力は処理1回ごとに抽選して、出た分だけまとめて入れる
                 int secondAmount = 0;
                 int thirdAmount = 0;
                 for (int i = 0; i < operations; i++) {

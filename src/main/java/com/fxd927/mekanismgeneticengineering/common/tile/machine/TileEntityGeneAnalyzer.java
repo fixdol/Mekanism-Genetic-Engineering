@@ -57,9 +57,6 @@ import net.neoforged.neoforge.fluids.FluidInstance;
 import org.jetbrains.annotations.UnknownNullability;
 import org.jspecify.annotations.Nullable;
 
-/**
- * 遺伝子解析機: DNA → 遺伝子3つ。
- */
 public class TileEntityGeneAnalyzer extends TileEntityProgressMachine<GeneAnalysisRecipe> implements ChemicalRecipeLookupHandler<GeneAnalysisRecipe> {
 
     private static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(

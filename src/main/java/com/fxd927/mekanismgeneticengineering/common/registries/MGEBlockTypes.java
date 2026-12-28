@@ -14,9 +14,6 @@ import mekanism.common.content.blocktype.Machine.MachineBuilder;
 import mekanism.common.lib.transmitter.TransmissionType;
 import net.minecraft.world.level.block.Block;
 
-/**
- * 機械の性質（GUI・電力・面の設定・形など）。1.21.1 版の MGEMachine は Mekanism の Machine と同じ中身だったので、Machine を直接使う。
- */
 public class MGEBlockTypes {
 
     private MGEBlockTypes() {
@@ -57,7 +54,6 @@ public class MGEBlockTypes {
           .withEnergyUsage(MGEConfig.usage.dropsReproducer, TileEntityDropsReproducer.BASE_TICKS_REQUIRED)
           .with(AttributeUpgradeSupport.DEFAULT_MACHINE_UPGRADES)
           .withSideConfig(TransmissionType.CHEMICAL, TransmissionType.ITEM, TransmissionType.ENERGY)
-          //2ブロックの高さ。クリックの判定は上下2マス分の箱にする（Mekanism の同位体遠心分離機と同じ）
           .withCustomShape(MGEBlockShapes.DROPS_REPRODUCER, Block.box(0, 0, 0, 16, 32, 16))
           .with(AttributeHasBounding.ABOVE_ONLY)
           .withComputerSupport("dropsReproducer")

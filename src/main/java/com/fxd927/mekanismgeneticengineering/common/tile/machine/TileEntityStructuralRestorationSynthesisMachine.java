@@ -57,9 +57,6 @@ import net.neoforged.neoforge.fluids.FluidInstance;
 import org.jetbrains.annotations.UnknownNullability;
 import org.jspecify.annotations.Nullable;
 
-/**
- * 構造修復合成機: 遺伝子（2〜3つ）→ DNA。どのタンクに何を入れてもよい。
- */
 public class TileEntityStructuralRestorationSynthesisMachine extends TileEntityProgressMachine<StructuralRestorationSynthesisRecipe> {
 
     private static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(

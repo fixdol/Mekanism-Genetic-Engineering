@@ -17,22 +17,16 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.resources.Identifier;
 
-/**
- * JEI 連携。Mekanism 10.8 の JEI 用の部品（HolderRecipeCategory など）をそのまま使っている。
- * 機械 GUI の矢印クリックや、レシピの「＋」ボタンでの自動配置は Mekanism 側が全機械まとめて登録しているので、ここでは不要。
- */
 @JeiPlugin
 public class MGEJEI implements IModPlugin {
 
     @Override
     public Identifier getPluginUid() {
-        //JEI がこのクラスを作る時点ではまだ他のクラスが読み込まれていないかもしれないので、文字列の定数を直接使う
         return Identifier.fromNamespaceAndPath(MekanismGeneticEngineering.MODID, "jei_plugin");
     }
 
     @Override
     public void registerItemSubtypes(ISubtypeRegistration registry) {
-        //中身（ケミカルなど）が違う機械や注射器を、JEI で別のものとして扱う
         MekanismJEI.registerItemSubtypes(registry, MGEItems.ITEMS.getEntries());
         MekanismJEI.registerItemSubtypes(registry, MGEBlocks.BLOCKS.getSecondaryEntries());
     }

@@ -19,11 +19,6 @@ import net.minecraft.world.entity.EntityType;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
-/**
- * data/&lt;名前空間&gt;/mob_dna/*.json から「モブ → DNA」の追加の対応を読む。
- * <pre>{"entity": "minecraft:iron_golem", "chemical": "mekanismgeneticengineering:iron_golem_dna"}</pre>
- * ケミカルはデータパックの登録なので、ここではまだ存在を確かめられない。存在の確認は注射器で使うときに行う。
- */
 public class CustomMobDNALoader implements ResourceManagerReloadListener {
 
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -47,7 +42,6 @@ public class CustomMobDNALoader implements ResourceManagerReloadListener {
                     LOGGER.warn("mob_dna/{}: unknown entity '{}', skipped", file, entityId);
                     continue;
                 }
-                //名前空間を省略したら、このmodのケミカルとして扱う
                 Identifier chemicalRL = chemicalId.contains(":") ? Identifier.parse(chemicalId) : MekanismGeneticEngineering.rl(chemicalId);
                 CUSTOM_MAPPINGS.put(entity, ResourceKey.create(MekanismRegistries.Keys.CHEMICAL, chemicalRL));
             } catch (Exception e) {

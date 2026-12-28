@@ -24,13 +24,6 @@ import mekanism.common.recipe.lookup.cache.InputRecipeCache.SingleChemical;
 import mekanism.common.registration.impl.RecipeTypeDeferredRegister;
 import mekanism.common.registration.impl.RecipeTypeRegistryObject;
 
-/**
- * このmodのレシピの種類の登録。1.21.1 版では MGERecipeType という独自クラスを作っていたが、
- * Mekanism 10.8 では MekanismRecipeType がそのまま使えるようになったので、それを登録するだけにした。
- * <p>
- * 注意: MekanismRecipeType はレシピ本の種類（RecipeBookType）を「MEKANISMGENETICENGINEERING_GENE_ANALYSIS」のような名前で探す。
- * その名前は META-INF/enumextensions.json で追加している。
- */
 public class MGERecipeType {
 
     private MGERecipeType() {
@@ -54,9 +47,6 @@ public class MGERecipeType {
           RECIPE_TYPES.registerMek(MGERecipeTypes.NAME_DROPS_REPRODUCTION.getPath(), id -> new MekanismRecipeType<>(id, MGERecipeBookCategories.DROPS_REPRODUCTION,
                 recipeType -> new SingleChemical<>(recipeType, DropsReproductionRecipe::getInput)));
 
-    /**
-     * レシピの再読み込みのときに、このmodのレシピの検索キャッシュを消す。
-     */
     public static void clearCache() {
         MekanismRecipeType.clearCache(RECIPE_TYPES);
     }

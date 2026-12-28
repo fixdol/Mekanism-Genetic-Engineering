@@ -22,9 +22,6 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * クライアント側だけの登録（画面・液体の見た目・レシピ本のタブ）。
- */
 @Mod(value = MekanismGeneticEngineering.MODID, dist = Dist.CLIENT)
 public class MekanismGeneticEngineeringClient {
 
@@ -34,7 +31,6 @@ public class MekanismGeneticEngineeringClient {
         modEventBus.addListener(RegisterClientExtensionsEvent.class, MekanismGeneticEngineeringClient::registerClientExtensions);
         modEventBus.addListener(RegisterFluidModelsEvent.class, event -> ClientRegistrationUtil.registerFluidModels(event, MGEFluids.FLUIDS));
         modEventBus.addListener(RegisterRecipeBookSearchCategoriesEvent.class, MekanismGeneticEngineeringClient::registerRecipeBookTabs);
-        //サーバーからレシピが届いたら、このmodの機械のレシピ検索キャッシュを消す
         NeoForge.EVENT_BUS.addListener(RecipesReceivedEvent.class, event -> MGERecipeType.clearCache());
     }
 
@@ -43,9 +39,6 @@ public class MekanismGeneticEngineeringClient {
         ClientRegistrationUtil.registerFluidExtensions(event, MGEFluids.FLUIDS);
     }
 
-    /**
-     * 機械 GUI のレシピ本のタブ（Mekanism の ClientRegistration.registerRecipeBookTabs と同じ）。
-     */
     private static void registerRecipeBookTabs(RegisterRecipeBookSearchCategoriesEvent event) {
         for (MekanismRecipeBookTypes type : MGERecipeBookCategories.RECIPE_BOOK_CATEGORIES.getTypes()) {
             event.register(type, type.categories().stream().map(MekanismBookCategory::toRecipeBookCategory).toArray(RecipeBookCategory[]::new));

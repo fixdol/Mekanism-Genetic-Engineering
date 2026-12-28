@@ -5,12 +5,6 @@ import mekanism.common.config.value.CachedIntValue;
 import net.neoforged.fml.config.ModConfig.Type;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/**
- * 機械の消費電力（1tick あたり）。
- * <p>
- * 10.8 でエネルギーの単位が変わり、数値が 1/25 になった（例: 同位体遠心分離機 200 → 8）。
- * 1.21.1 版の 200 は、ここでは 8 になる。
- */
 public class MGEUsageConfig extends BaseMekanismConfig {
 
     private final ModConfigSpec configSpec;

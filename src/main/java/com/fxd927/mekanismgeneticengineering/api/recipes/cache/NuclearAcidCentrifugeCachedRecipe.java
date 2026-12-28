@@ -14,9 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
-/**
- * 核酸遠心分離の処理。アイテム1つ + タンク2つ → タンク1つ。ケミカル2つはどちらのタンクに入れても動く。
- */
 public class NuclearAcidCentrifugeCachedRecipe extends CachedRecipe<NuclearAcidCentrifugeRecipe> {
 
     private final IInputHandler<Item, ItemStack> itemInputHandler;

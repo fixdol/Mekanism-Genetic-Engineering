@@ -54,9 +54,6 @@ import net.neoforged.neoforge.fluids.FluidInstance;
 import org.jetbrains.annotations.UnknownNullability;
 import org.jspecify.annotations.Nullable;
 
-/**
- * ドロップ生成機: DNA → アイテム（1つ目は必ず、2つ目・3つ目は確率）。縦2ブロックの機械。
- */
 public class TileEntityDropsReproducer extends TileEntityProgressMachine<DropsReproductionRecipe> implements ChemicalRecipeLookupHandler<DropsReproductionRecipe> {
 
     private static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(

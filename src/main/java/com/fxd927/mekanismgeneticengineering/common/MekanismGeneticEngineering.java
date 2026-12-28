@@ -34,13 +34,10 @@ public class MekanismGeneticEngineering {
     public MekanismGeneticEngineering(ModContainer modContainer, IEventBus modEventBus) {
         MGEConfig.registerConfigs(modContainer);
         modEventBus.addListener(ModConfigEvent.class, MGEConfig::onConfigLoad);
-        //10.8 からケミカルはデータパックの登録。datagen で JSON を作るときに中身を渡す
         modEventBus.addListener(GatherDataRegistryEntriesEvent.class, MGEChemicals::bootstrap);
         addRegistrationListeners(modEventBus);
 
-        //データ（レシピ・mob_dna）の再読み込み。Mekanism と同じく、他の mod がレシピを変えた後に動くよう優先度を低くする
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, AddServerReloadListenersEvent.class, this::addReloadListeners);
-        //10.8 からレシピは必要なものだけクライアントに送られる。機械の GUI・JEI がレシピを使うので、このmodのレシピを全部送る
         NeoForge.EVENT_BUS.addListener(OnDatapackSyncEvent.class, event -> {
             for (Holder<RecipeType<?>> entry : MGERecipeType.RECIPE_TYPES.getEntries()) {
                 event.sendRecipes(entry.value());
@@ -62,9 +59,7 @@ public class MekanismGeneticEngineering {
     }
 
     private void addReloadListeners(AddServerReloadListenersEvent event) {
-        //レシピが変わったら、このmodの機械のレシピ検索キャッシュを消す（Mekanism は自分の分しか消さない）
         event.addListener(rl("recipe_cache_manager"), (ResourceManagerReloadListener) resourceManager -> MGERecipeType.clearCache());
-        //data/<名前空間>/mob_dna/*.json
         event.addListener(rl("mob_dna"), new CustomMobDNALoader());
     }
 

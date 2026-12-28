@@ -26,10 +26,6 @@ import mekanism.common.registration.impl.BlockRegistryObject;
 import mekanism.common.registries.MekanismDataComponents;
 import mekanism.common.resource.BlockResourceInfo;
 
-/**
- * ブロックの登録。アイテム（手に持った機械）の中身の入れ物も、機械と同じ並びで登録する。
- * 1.21.1 版の MGEChemicalTanksBuilder / MGEItemSlotsBuilder は、10.8 の Mekanism 版がこのmodのレシピも受け付けるようになったので不要になった。
- */
 public class MGEBlocks {
 
     private MGEBlocks() {
@@ -50,7 +46,6 @@ public class MGEBlocks {
                       .addBasic(TileEntityNuclearAcidCentrifuge.MAX_CHEMICAL)
                       .build()
                 ).addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
-                      //機械側のスロットと同じ並び：アイテム入力、出力タンクから抜くスロット、エネルギー
                       .addInput(MGERecipeType.NUCLEAR_ACID_CENTRIFUGE, NuclearAcidCentrifugeRecipeCache::containsItemInput)
                       .addChemicalDrainSlot(2)
                       .addEnergy()
@@ -73,7 +68,6 @@ public class MGEBlocks {
                       .addBasic(TileEntityGeneAnalyzer.MAX_CHEMICAL)
                       .build()
                 ).addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
-                      //機械側のスロットと同じ並び：入力タンクに入れるスロット、エネルギー
                       .addChemicalFillSlot(0)
                       .addEnergy()
                       .build()
@@ -96,7 +90,6 @@ public class MGEBlocks {
                       .addBasic(TileEntityStructuralRestorationSynthesisMachine.MAX_CHEMICAL)
                       .build()
                 ).addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
-                      //機械側のスロットと同じ並び：出力タンクから抜くスロット、エネルギー
                       .addChemicalDrainSlot(3)
                       .addEnergy()
                       .build()
@@ -112,11 +105,9 @@ public class MGEBlocks {
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
-                      //機械側のタンクは DNA の入力タンク1つだけ
                       .addBasic(TileEntityDropsReproducer.MAX_CHEMICAL, MGERecipeType.DROPS_REPRODUCTION, SingleChemical::containsInput)
                       .build()
                 ).addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
-                      //機械側のスロットと同じ並び：入力タンクに入れるスロット、出力3つ、エネルギー
                       .addChemicalFillSlot(0)
                       .addOutput(3)
                       .addEnergy()

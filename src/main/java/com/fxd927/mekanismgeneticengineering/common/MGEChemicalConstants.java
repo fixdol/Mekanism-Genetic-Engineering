@@ -5,13 +5,8 @@ import mekanism.api.chemical.Chemical;
 import mekanism.common.base.IChemicalConstant;
 import net.minecraft.resources.ResourceKey;
 
-/**
- * 液体にもなるケミカル（メタン・クロロホルム・フェノール）。
- * 10.8 で IChemicalConstant が「名前」ではなく ResourceKey を返す形になり、粘度（viscosity）が増えた。
- */
 public enum MGEChemicalConstants implements IChemicalConstant {
 
-    //粘度の単位は µPa·s（Mekanism の ChemicalConstants と同じ。水は約 1,000）
     METHANE("methane", 0xFFE4EEF5, 0, 111.65F, 422.62F, 118),
     CHLOROFORM("chloroform", 0xFFF2E48A, 0, 334.33F, 1_489, 537),
     PHENOL("phenol", 0xFFF6DDD6, 0, 454.85F, 1_070, 1_000);

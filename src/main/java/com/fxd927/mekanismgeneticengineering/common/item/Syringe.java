@@ -20,9 +20,6 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
-/**
- * 注射器。モブを叩くとその DNA を 10mB 取る。中身の扱いはゲージドロッパーと同じ。
- */
 public class Syringe extends ItemGaugeDropper {
 
     public static final int DNA_PER_HIT = 10;
@@ -46,12 +43,10 @@ public class Syringe extends ItemGaugeDropper {
         if (dna == null) {
             return;
         }
-        //10.8 からケミカルはワールドごとの登録なので、ここで実物を取る。データパックに無いケミカルなら何もしない
         Optional<? extends Holder<Chemical>> chemical = level.registryAccess().get(dna);
         if (chemical.isEmpty()) {
             return;
         }
-        //注射器は叩いた手（メインハンド）に持っている
         ResourceHandler<ChemicalResource> handler = Capabilities.CHEMICAL.getCapability(ItemAccessUtils.forEntitySlot(attacker, EquipmentSlot.MAINHAND));
         if (handler != null) {
             try (Transaction transaction = TransactionHelper.openTransactionSafe()) {

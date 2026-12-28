@@ -11,12 +11,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.IConfigSpec;
 import net.neoforged.fml.event.config.ModConfigEvent;
 
-/**
- * このmodの設定。
- * <p>
- * Mekanism 10.8 では機械のエネルギー容量の設定が無くなり、「消費量 × 処理時間」から自動で決まるようになった。
- * そのため 1.21.1 版の mge-machine-storage は廃止して、消費量の設定（mge-machine-usage）だけにした。
- */
 public class MGEConfig {
 
     private MGEConfig() {

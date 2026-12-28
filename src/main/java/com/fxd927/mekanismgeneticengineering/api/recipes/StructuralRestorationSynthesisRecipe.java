@@ -29,17 +29,11 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
-/**
- * 構造修復合成: 遺伝子（ケミカル2〜3つ）→ DNA（ケミカル1つ）。
- * <p>
- * 入れる順番は問わない（1.21.1 版と同じ）。3つ目が無いレシピは、1つ目と2つ目のタンクだけを見る。
- * 1.21.1 版の TriChemicalToChemicalRecipe + BasicStructuralRestorationSynthesisRecipe を1つにまとめたもの。
- */
+
 public class StructuralRestorationSynthesisRecipe extends MekanismRecipe<TriChemicalRecipeInput, StructuralRestorationBookCategory, StructuralRestorationBookInfo> {
 
     private static final PlacementInfo IS_PLACEABLE_2 = PlacementInfo.createFromOptionals(List.of(Optional.empty(), Optional.empty()));
     private static final PlacementInfo IS_PLACEABLE_3 = PlacementInfo.createFromOptionals(List.of(Optional.empty(), Optional.empty(), Optional.empty()));
-    /** 3つの材料をどのタンクに割り当てるかの全パターン（材料の番号 → タンクの番号）。 */
     private static final int[][] PERMUTATIONS_3 = {{0, 1, 2}, {0, 2, 1}, {1, 0, 2}, {1, 2, 0}, {2, 0, 1}, {2, 1, 0}};
     private static final int[][] PERMUTATIONS_2 = {{0, 1}, {1, 0}};
 
@@ -92,11 +86,6 @@ public class StructuralRestorationSynthesisRecipe extends MekanismRecipe<TriChem
         return output;
     }
 
-    /**
-     * タンクの中身に合う「材料 → タンク」の割り当てを探す。
-     *
-     * @return 材料 i を入れるタンクの番号が result[i] に入った配列。合わなければ null。
-     */
     public int @Nullable [] findAssignment(ChemicalStack first, ChemicalStack second, ChemicalStack third) {
         ChemicalStack[] tanks = {first, second, third};
         int[][] permutations = thirdInput == null ? PERMUTATIONS_2 : PERMUTATIONS_3;
@@ -113,7 +102,6 @@ public class StructuralRestorationSynthesisRecipe extends MekanismRecipe<TriChem
         return null;
     }
 
-    /** 量を無視して、種類だけ合っているか（タンクに入れてよいかの判定用）。 */
     public boolean containsType(TypedInstance<Chemical> stack) {
         return firstInput.testType(stack) || secondInput.testType(stack) || (thirdInput != null && thirdInput.testType(stack));
     }

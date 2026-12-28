@@ -4,9 +4,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
-/**
- * このmodのレシピの読み書き（シリアライザ）への参照。実際の登録は common.registries.MGERecipeSerializersInternal で行う。
- */
 public class MGERecipeSerializers {
 
     private MGERecipeSerializers() {

@@ -13,9 +13,6 @@ import com.fxd927.mekanismgeneticengineering.common.MGELang;
 import mekanism.common.registration.impl.RecipeBookCategoryDeferredRegister;
 import mekanism.common.registration.impl.RecipeBookCategoryDeferredRegister.MekanismRecipeBookTypes;
 
-/**
- * レシピ本のカテゴリの登録（Mekanism 10.8 の MekanismRecipeBookCategories と同じ）。
- */
 public class MGERecipeBookCategories {
 
     private MGERecipeBookCategories() {

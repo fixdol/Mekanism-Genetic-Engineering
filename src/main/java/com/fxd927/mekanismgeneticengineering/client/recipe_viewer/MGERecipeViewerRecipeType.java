@@ -8,10 +8,6 @@ import com.fxd927.mekanismgeneticengineering.common.recipe.MGERecipeType;
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEBlocks;
 import mekanism.client.recipe_viewer.type.RVRecipeTypeWrapper;
 
-/**
- * JEI のカテゴリ（と機械 GUI の矢印をクリックしたときの行き先）。
- * 1.21.1 版の MGERVRecipeTypeWrapper は、10.8 の Mekanism 版がこのmodのレシピの種類も受け付けるようになったので不要になった。
- */
 public class MGERecipeViewerRecipeType {
 
     private MGERecipeViewerRecipeType() {

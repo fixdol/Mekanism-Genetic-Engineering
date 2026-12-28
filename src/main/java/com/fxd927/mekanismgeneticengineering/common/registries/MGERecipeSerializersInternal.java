@@ -10,9 +10,6 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/**
- * レシピの読み書き（シリアライザ）の登録。26.x では RecipeSerializer が「MapCodec + StreamCodec を持つだけの入れ物」になった。
- */
 public class MGERecipeSerializersInternal {
 
     private MGERecipeSerializersInternal() {

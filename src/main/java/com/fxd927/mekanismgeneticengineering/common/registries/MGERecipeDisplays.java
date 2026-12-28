@@ -15,9 +15,6 @@ import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
-/**
- * レシピ本・JEI 用の「レシピの見せ方」の登録（10.8 で必須になった）。
- */
 public class MGERecipeDisplays {
 
     private MGERecipeDisplays() {

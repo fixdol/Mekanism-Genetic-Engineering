@@ -60,9 +60,6 @@ import net.neoforged.neoforge.fluids.FluidInstance;
 import org.jetbrains.annotations.UnknownNullability;
 import org.jspecify.annotations.Nullable;
 
-/**
- * 核酸遠心分離機: アイテム + フェノール・クロロホルム → DNA。ケミカルはどちらのタンクに入れてもよい。
- */
 public class TileEntityNuclearAcidCentrifuge extends TileEntityProgressMachine<NuclearAcidCentrifugeRecipe> {
 
     private static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(

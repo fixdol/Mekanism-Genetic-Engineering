@@ -26,9 +26,6 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
-/**
- * JEI: ドロップ生成（DNA → アイテム3つ。2つ目・3つ目は確率）。確率はスロットの下に % で出す（Mekanism の精密製材機と同じ）。
- */
 public class DropsReproductionRecipeCategory extends HolderRecipeCategory<DropsReproductionRecipe> {
 
     private final GuiGauge<?> input;

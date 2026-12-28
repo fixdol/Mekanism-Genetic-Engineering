@@ -8,7 +8,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="FixedDolphin927"
-logoFile="logo.png"
+bannerFile="logo.png"
 description='''A Mekanism addon for genetic engineering. Extract DNA from mobs, split it into genes, rebuild DNA from genes, and reproduce the items mobs drop.'''
 enumExtensions="META-INF/enumextensions.json"
 

@@ -20,10 +20,8 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 
-/**
- * JEI: 構造修復合成（遺伝子2〜3つ → DNA）。
- */
 public class StructuralRestorationSynthesisRecipeCategory extends HolderRecipeCategory<StructuralRestorationSynthesisRecipe> {
 
     private final GuiGauge<?> firstInput;
@@ -48,9 +46,8 @@ public class StructuralRestorationSynthesisRecipeCategory extends HolderRecipeCa
         StructuralRestorationSynthesisRecipe recipe = recipeHolder.value();
         initChemical(builder, RecipeIngredientRole.INPUT, firstInput, recipe.getFirstInput().display());
         initChemical(builder, RecipeIngredientRole.INPUT, secondInput, recipe.getSecondInput().display());
-        if (recipe.getThirdInput() != null) {
-            initChemical(builder, RecipeIngredientRole.INPUT, thirdInput, recipe.getThirdInput().display());
-        }
+        initChemical(builder, RecipeIngredientRole.INPUT, thirdInput,
+                recipe.getThirdInput() == null ? SlotDisplay.Empty.INSTANCE : recipe.getThirdInput().display());
         initChemical(builder, RecipeIngredientRole.OUTPUT, output, new ChemicalStackSlotDisplay(recipe.getOutput()));
     }
 }

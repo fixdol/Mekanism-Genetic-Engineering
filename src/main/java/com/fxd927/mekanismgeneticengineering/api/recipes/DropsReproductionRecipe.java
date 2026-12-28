@@ -33,12 +33,6 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 
-/**
- * ドロップ生成: DNA（ケミカル）→ アイテム。1つ目は必ず出て、2つ目と3つ目は確率で出る。
- * <p>
- * 1.21.1 版の DropsReproductionRecipe + BasicDropsProductionRecipe を1つにまとめたもの。
- * 確率の扱いは Mekanism 10.8 の精密製材機（BasicSawmillRecipe）と同じ。
- */
 public class DropsReproductionRecipe extends ChemicalInputRecipe<DropsReproductionRecipe.ChanceOutput, DropsReproductionBookCategory, DropsReproductionBookInfo> {
 
     private static final RandomSource RANDOM = RandomSource.create();

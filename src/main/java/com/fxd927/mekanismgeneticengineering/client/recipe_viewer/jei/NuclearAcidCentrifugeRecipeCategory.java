@@ -21,9 +21,6 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
-/**
- * JEI: 核酸遠心分離（アイテム + ケミカル2つ → DNA）。
- */
 public class NuclearAcidCentrifugeRecipeCategory extends HolderRecipeCategory<NuclearAcidCentrifugeRecipe> {
 
     private final GuiSlot input;

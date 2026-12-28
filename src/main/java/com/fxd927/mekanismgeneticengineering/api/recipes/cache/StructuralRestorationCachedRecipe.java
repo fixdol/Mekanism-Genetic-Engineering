@@ -12,19 +12,12 @@ import mekanism.api.recipes.outputs.IOutputHandler;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
-/**
- * 構造修復合成の処理。タンク3つ（3つ目は空でもよい）→ タンク1つ。
- * <p>
- * 材料をどのタンクに入れても動くように、毎回「材料 → タンク」の割り当てを調べてから、そのタンクから消費する。
- */
 public class StructuralRestorationCachedRecipe extends CachedRecipe<StructuralRestorationSynthesisRecipe> {
 
     private final IInputHandler<Chemical, ChemicalStack>[] inputHandlers;
     private final IOutputHandler<ChemicalStackTemplate> outputHandler;
 
-    /** 材料 i を消費するタンクの番号。 */
     private int @Nullable [] assignment;
-    /** 材料 i として実際に使う量（getRecipeInput の結果）。 */
     private final ChemicalStack[] recipeInputs = new ChemicalStack[3];
 
     @SuppressWarnings("unchecked")
@@ -51,7 +44,6 @@ public class StructuralRestorationCachedRecipe extends CachedRecipe<StructuralRe
         }
         assignment = recipe.findAssignment(inputHandlers[0].getInput(), inputHandlers[1].getInput(), inputHandlers[2].getInput());
         if (assignment == null) {
-            //タンクの中身がレシピに合わない
             tracker.mismatchedRecipe();
             return;
         }

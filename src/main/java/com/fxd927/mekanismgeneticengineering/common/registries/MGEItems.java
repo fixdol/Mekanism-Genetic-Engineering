@@ -19,7 +19,6 @@ public class MGEItems {
     public static final ItemDeferredRegister ITEMS = new ItemDeferredRegister(MekanismGeneticEngineering.MODID);
 
     public static final ItemRegistryObject<Item> COAL_TAR = ITEMS.register("coal_tar");
-    //注射器の中身はゲージドロッパーと同じ作り（10.8 の MekanismItems.GAUGE_DROPPER と同じ書き方）
     public static final ItemRegistryObject<Syringe> SYRINGE = ITEMS.registerItem("syringe", Syringe::new)
           .addAttachedContainerCapabilities(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
                 .addContainer((attachedAccess, containerIndex) -> ItemGaugeDropper.MERGED_TANK_CREATOR.create(attachedAccess, containerIndex).getChemicalTank())

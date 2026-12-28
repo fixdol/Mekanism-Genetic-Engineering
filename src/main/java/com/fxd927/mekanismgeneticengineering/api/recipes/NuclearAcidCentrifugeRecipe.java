@@ -30,12 +30,6 @@ import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
-/**
- * 核酸遠心分離: アイテム1つ + ケミカル2つ → DNA（ケミカル1つ）。
- * <p>
- * ケミカル2つの順番は問わない（1.21.1 版と同じ）。
- * 1.21.1 版の ItemChemicalChemicalToChemicalRecipe + BasicNuclearAcidCentrifugeRecipe を1つにまとめたもの。
- */
 public class NuclearAcidCentrifugeRecipe extends MekanismRecipe<ItemBiChemicalRecipeInput, NuclearAcidCentrifugingBookCategory, NuclearAcidCentrifugingBookInfo> {
 
     private final ItemStackIngredient itemInput;
@@ -70,9 +64,6 @@ public class NuclearAcidCentrifugeRecipe extends MekanismRecipe<ItemBiChemicalRe
         return output;
     }
 
-    /**
-     * ケミカルの割り当てが「入れたまま」なら false、「入れ替え」（1つ目のタンクに2つ目の材料）なら true。合わなければ null。
-     */
     @Nullable
     public Boolean findSwap(ItemStack item, ChemicalStack first, ChemicalStack second) {
         if (!itemInput.test(item)) {
@@ -89,12 +80,10 @@ public class NuclearAcidCentrifugeRecipe extends MekanismRecipe<ItemBiChemicalRe
         return findSwap(item, first, second) != null;
     }
 
-    /** 量を無視して、ケミカルの種類だけ合っているか。 */
     public boolean containsChemicalType(TypedInstance<Chemical> stack) {
         return firstInput.testType(stack) || secondInput.testType(stack);
     }
 
-    /** 量を無視して、アイテムの種類だけ合っているか。 */
     public boolean containsItemType(TypedInstance<Item> stack) {
         return itemInput.testType(stack);
     }

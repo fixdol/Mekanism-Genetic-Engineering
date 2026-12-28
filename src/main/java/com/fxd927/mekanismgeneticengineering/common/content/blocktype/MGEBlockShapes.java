@@ -7,10 +7,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/**
- * 機械の当たり判定。座標は 1.21.1 版と同じ（北向きの形）。
- * 10.8 では配列ではなく「向き → 形」の Map になった（Mekanism の BlockShapes と同じ書き方）。
- */
 public final class MGEBlockShapes {
 
     private MGEBlockShapes() {
