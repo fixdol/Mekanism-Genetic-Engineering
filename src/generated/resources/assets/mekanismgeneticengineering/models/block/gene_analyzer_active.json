@@ -1,6 +1,0 @@
-{
-  "parent": "mekanismgeneticengineering:block/gene_analyzer",
-  "textures": {
-    "north": "mekanismgeneticengineering:block/gene_analyzer/front_active"
-  }
-}
