@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "#mekanism:alloys/reinforced",
+    "E": "#c:circuits/elite",
+    "S": "mekanism:steel_casing",
+    "T": "mekanism:basic_chemical_tank"
+  },
+  "pattern": [
+    "AEA",
+    "TST",
+    "AEA"
+  ],
+  "result": {
+    "id": "mekanismgeneticengineering:nuclear_acid_centrifuge"
+  }
+}

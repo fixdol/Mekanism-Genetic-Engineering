@@ -1,0 +1,19 @@
+{
+  "type": "mekanismgeneticengineering:nuclear_acid_centrifuge",
+  "first_input": {
+    "amount": 100,
+    "ingredient": "mekanismgeneticengineering:phenol"
+  },
+  "item_input": {
+    "count": 1,
+    "ingredient": "minecraft:salmon"
+  },
+  "output": {
+    "amount": 250,
+    "id": "mekanismgeneticengineering:salmon_dna"
+  },
+  "second_input": {
+    "amount": 100,
+    "ingredient": "mekanismgeneticengineering:chloroform"
+  }
+}

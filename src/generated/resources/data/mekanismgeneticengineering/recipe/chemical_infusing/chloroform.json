@@ -1,0 +1,15 @@
+{
+  "type": "mekanism:chemical_infusing",
+  "left_input": {
+    "amount": 1,
+    "ingredient": "mekanismgeneticengineering:methane"
+  },
+  "output": {
+    "amount": 1,
+    "id": "mekanismgeneticengineering:chloroform"
+  },
+  "right_input": {
+    "amount": 3,
+    "ingredient": "mekanism:chlorine"
+  }
+}

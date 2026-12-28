@@ -1,0 +1,14 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:emerald"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:evoker_dna"
+  },
+  "second_chance": 0.02,
+  "second_output": {
+    "id": "minecraft:totem_of_undying"
+  }
+}

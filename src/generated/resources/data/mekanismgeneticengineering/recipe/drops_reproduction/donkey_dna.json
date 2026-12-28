@@ -1,0 +1,10 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:leather"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:donkey_dna"
+  }
+}

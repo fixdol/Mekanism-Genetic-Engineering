@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_structural_restoration_synthesis_machine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanismgeneticengineering:structural_restoration_synthesis_machine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "mekanismgeneticengineering:structural_restoration_synthesis/breeze_dna"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_structural_restoration_synthesis_machine"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mekanismgeneticengineering:structural_restoration_synthesis/breeze_dna"
+    ]
+  }
+}

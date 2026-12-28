@@ -1,0 +1,18 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:bone"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:wither_skeleton_dna"
+  },
+  "second_chance": 1.0,
+  "second_output": {
+    "id": "minecraft:coal"
+  },
+  "third_chance": 0.03,
+  "third_output": {
+    "id": "minecraft:wither_skeleton_skull"
+  }
+}

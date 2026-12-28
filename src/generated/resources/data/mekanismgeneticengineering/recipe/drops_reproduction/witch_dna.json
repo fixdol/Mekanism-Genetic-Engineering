@@ -1,0 +1,18 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:glass_bottle"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:witch_dna"
+  },
+  "second_chance": 1.0,
+  "second_output": {
+    "id": "minecraft:glowstone_dust"
+  },
+  "third_chance": 1.0,
+  "third_output": {
+    "id": "minecraft:redstone"
+  }
+}

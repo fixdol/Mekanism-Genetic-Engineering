@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=east": {
+      "model": "mekanismgeneticengineering:block/drops_reproducer",
+      "y": 90
+    },
+    "active=false,facing=north": {
+      "model": "mekanismgeneticengineering:block/drops_reproducer"
+    },
+    "active=false,facing=south": {
+      "model": "mekanismgeneticengineering:block/drops_reproducer",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "mekanismgeneticengineering:block/drops_reproducer",
+      "y": 270
+    },
+    "active=true,facing=east": {
+      "model": "mekanismgeneticengineering:block/drops_reproducer",
+      "y": 90
+    },
+    "active=true,facing=north": {
+      "model": "mekanismgeneticengineering:block/drops_reproducer"
+    },
+    "active=true,facing=south": {
+      "model": "mekanismgeneticengineering:block/drops_reproducer",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "mekanismgeneticengineering:block/drops_reproducer",
+      "y": 270
+    }
+  }
+}

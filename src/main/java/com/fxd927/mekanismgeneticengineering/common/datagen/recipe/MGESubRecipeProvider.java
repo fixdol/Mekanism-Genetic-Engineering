@@ -8,6 +8,7 @@ import mekanism.api.recipes.ingredients.ItemStackIngredient;
 import mekanism.api.recipes.ingredients.creator.IngredientCreatorAccess;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger.TriggerInstance;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -48,7 +49,7 @@ public abstract class MGESubRecipeProvider {
     }
 
     protected Criterion<TriggerInstance> has(ItemLike item) {
-        return RecipeProvider.inventoryTrigger(ItemPredicate.Builder.item().of(items, item));
+        return InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, item));
     }
 
     protected static ResourceKey<Item> vanilla(String name) {

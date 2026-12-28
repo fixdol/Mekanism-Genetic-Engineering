@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_drops_reproducer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanismgeneticengineering:drops_reproducer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "mekanismgeneticengineering:drops_reproduction/warden_dna"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_drops_reproducer"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mekanismgeneticengineering:drops_reproduction/warden_dna"
+    ]
+  }
+}

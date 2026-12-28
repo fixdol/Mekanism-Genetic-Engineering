@@ -1,0 +1,19 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "first_input": {
+    "amount": 400,
+    "ingredient": "mekanismgeneticengineering:undead_gene"
+  },
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:zoglin_dna"
+  },
+  "second_input": {
+    "amount": 400,
+    "ingredient": "mekanismgeneticengineering:soft_body_gene"
+  },
+  "third_input": {
+    "amount": 400,
+    "ingredient": "mekanismgeneticengineering:smell_gene"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "first_input": {
+    "amount": 160,
+    "ingredient": "mekanismgeneticengineering:multiplication_gene"
+  },
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:slime_dna"
+  },
+  "second_input": {
+    "amount": 160,
+    "ingredient": "mekanismgeneticengineering:soft_body_gene"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chemical_infuser": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:chemical_infuser"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "mekanismgeneticengineering:chemical_infusing/methane"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chemical_infuser"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mekanismgeneticengineering:chemical_infusing/methane"
+    ]
+  }
+}

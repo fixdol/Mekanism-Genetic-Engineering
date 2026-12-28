@@ -1,0 +1,14 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:blaze_rod"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:blaze_dna"
+  },
+  "second_chance": 0.05,
+  "second_output": {
+    "id": "minecraft:blaze_powder"
+  }
+}

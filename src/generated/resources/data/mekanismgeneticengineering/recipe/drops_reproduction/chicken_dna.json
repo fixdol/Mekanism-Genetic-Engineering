@@ -1,0 +1,18 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:chicken"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:chicken_dna"
+  },
+  "second_chance": 1.0,
+  "second_output": {
+    "id": "minecraft:feather"
+  },
+  "third_chance": 0.05,
+  "third_output": {
+    "id": "minecraft:egg"
+  }
+}

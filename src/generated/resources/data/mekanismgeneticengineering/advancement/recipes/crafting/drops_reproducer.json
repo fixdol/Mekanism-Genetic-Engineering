@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polonium_pellet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mekanism:pellet_polonium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "mekanismgeneticengineering:crafting/drops_reproducer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polonium_pellet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mekanismgeneticengineering:crafting/drops_reproducer"
+    ]
+  }
+}

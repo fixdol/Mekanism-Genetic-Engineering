@@ -1,0 +1,14 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:breeze_rod"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:breeze_dna"
+  },
+  "second_chance": 0.05,
+  "second_output": {
+    "id": "minecraft:wind_charge"
+  }
+}

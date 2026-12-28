@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "count": 2,
+    "id": "minecraft:beef"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:cow_dna"
+  },
+  "second_chance": 1.0,
+  "second_output": {
+    "id": "minecraft:leather"
+  }
+}

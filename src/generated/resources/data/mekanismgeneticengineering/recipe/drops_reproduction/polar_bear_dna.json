@@ -1,0 +1,14 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:cod"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:polar_bear_dna"
+  },
+  "second_chance": 1.0,
+  "second_output": {
+    "id": "minecraft:salmon"
+  }
+}

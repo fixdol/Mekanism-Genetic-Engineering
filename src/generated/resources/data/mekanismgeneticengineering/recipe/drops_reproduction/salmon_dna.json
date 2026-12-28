@@ -1,0 +1,14 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:salmon"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:salmon_dna"
+  },
+  "second_chance": 0.1,
+  "second_output": {
+    "id": "minecraft:bone_meal"
+  }
+}

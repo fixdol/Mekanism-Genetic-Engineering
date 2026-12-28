@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "H": "mekanism:hdpe_sheet",
+    "P": "#c:pellets/polonium",
+    "S": "mekanism:steel_casing",
+    "T": "mekanism:basic_chemical_tank",
+    "U": "#c:circuits/ultimate"
+  },
+  "pattern": [
+    "HUH",
+    "PSP",
+    "HTH"
+  ],
+  "result": {
+    "id": "mekanismgeneticengineering:drops_reproducer"
+  }
+}

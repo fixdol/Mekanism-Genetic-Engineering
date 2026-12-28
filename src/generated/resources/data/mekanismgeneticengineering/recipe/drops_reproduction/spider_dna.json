@@ -1,0 +1,14 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:string"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:spider_dna"
+  },
+  "second_chance": 0.5,
+  "second_output": {
+    "id": "minecraft:spider_eye"
+  }
+}

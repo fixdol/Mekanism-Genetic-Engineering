@@ -1,0 +1,18 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:rotten_flesh"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:zombified_piglin_dna"
+  },
+  "second_chance": 1.0,
+  "second_output": {
+    "id": "minecraft:gold_nugget"
+  },
+  "third_chance": 0.05,
+  "third_output": {
+    "id": "minecraft:gold_ingot"
+  }
+}
