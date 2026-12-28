@@ -7,6 +7,7 @@ import io.netty.buffer.ByteBuf;
 import java.util.function.IntFunction;
 import mekanism.api.recipes.book.MekanismBookCategory;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -21,10 +22,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 
-/**
- * Mekanism 10.8 のレシピ本（機械 GUI の左のレシピ一覧）用のカテゴリ。分類は1つ（misc）だけ。
- * Mekanism の CentrifugingBookCategory と同じ作り。
- */
 public enum StructuralRestorationBookCategory implements MekanismBookCategory {
     MISC("misc");
 
@@ -53,13 +50,10 @@ public enum StructuralRestorationBookCategory implements MekanismBookCategory {
     }
 
     @Override
-    public Object getPrimaryIcon(Provider holderLookup) {
+    public Object getPrimaryIcon(HolderGetter.Provider holderLookup) {
         return new ItemStack(primaryIcon);
     }
 
-    /**
-     * レシピ本の情報（分類とグループ）。
-     */
     public record StructuralRestorationBookInfo(StructuralRestorationBookCategory category, String group) implements Recipe.BookInfo<StructuralRestorationBookCategory> {
 
         public static final MapCodec<StructuralRestorationBookInfo> MAP_CODEC = Recipe.BookInfo.mapCodec(CODEC, MISC, StructuralRestorationBookInfo::new);

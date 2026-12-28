@@ -2,104 +2,100 @@ package com.fxd927.mekanismgeneticengineering.common;
 
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEChemicals;
 import mekanism.api.chemical.Chemical;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import org.jspecify.annotations.Nullable;
 
-/**
- * モブ → 注射器で取れる DNA の対応表。
- * <p>
- * 10.8 からケミカルはデータパックの登録になったので、ここでは ResourceKey（名前）だけを持ち、
- * 実物は使うときに level.registryAccess() から取る。
- */
 public enum MobDNAMapping {
-    ALLAY(EntityType.ALLAY, MGEChemicals.ALLAY_DNA),
-    ARMADILLO(EntityType.ARMADILLO, MGEChemicals.ARMADILLO_DNA),
-    AXOLOTL(EntityType.AXOLOTL, MGEChemicals.AXOLOTL_DNA),
-    BAT(EntityType.BAT, MGEChemicals.BAT_DNA),
-    BEE(EntityType.BEE, MGEChemicals.BEE_DNA),
-    BLAZE(EntityType.BLAZE, MGEChemicals.BLAZE_DNA),
-    BOGGED(EntityType.BOGGED, MGEChemicals.BOGGED_DNA),
-    BREEZE(EntityType.BREEZE, MGEChemicals.BREEZE_DNA),
-    CAMEL(EntityType.CAMEL, MGEChemicals.CAMEL_DNA),
-    CAT(EntityType.CAT, MGEChemicals.CAT_DNA),
-    CAVE_SPIDER(EntityType.CAVE_SPIDER, MGEChemicals.CAVE_SPIDER_DNA),
-    CHICKEN(EntityType.CHICKEN, MGEChemicals.CHICKEN_DNA),
-    COD(EntityType.COD, MGEChemicals.COD_DNA),
-    COW(EntityType.COW, MGEChemicals.COW_DNA),
-    CREEPER(EntityType.CREEPER, MGEChemicals.CREEPER_DNA),
-    DOLPHIN(EntityType.DOLPHIN, MGEChemicals.DOLPHIN_DNA),
-    DONKEY(EntityType.DONKEY, MGEChemicals.DONKEY_DNA),
-    DROWNED(EntityType.DROWNED, MGEChemicals.DROWNED_DNA),
-    ELDER_GUARDIAN(EntityType.ELDER_GUARDIAN, MGEChemicals.ELDER_GUARDIAN_DNA),
-    ENDER_DRAGON(EntityType.ENDER_DRAGON, MGEChemicals.ENDER_DRAGON_DNA),
-    ENDERMAN(EntityType.ENDERMAN, MGEChemicals.ENDERMAN_DNA),
-    ENDERMITE(EntityType.ENDERMITE, MGEChemicals.ENDERMITE_DNA),
-    EVOKER(EntityType.EVOKER, MGEChemicals.EVOKER_DNA),
-    FOX(EntityType.FOX, MGEChemicals.FOX_DNA),
-    FROG(EntityType.FROG, MGEChemicals.FROG_DNA),
-    GHAST(EntityType.GHAST, MGEChemicals.GHAST_DNA),
-    GLOW_SQUID(EntityType.GLOW_SQUID, MGEChemicals.GLOW_SQUID_DNA),
-    GOAT(EntityType.GOAT, MGEChemicals.GOAT_DNA),
-    GUARDIAN(EntityType.GUARDIAN, MGEChemicals.GUARDIAN_DNA),
-    HOGLIN(EntityType.HOGLIN, MGEChemicals.HOGLIN_DNA),
-    HORSE(EntityType.HORSE, MGEChemicals.HORSE_DNA),
-    HUSK(EntityType.HUSK, MGEChemicals.HUSK_DNA),
-    LLAMA(EntityType.LLAMA, MGEChemicals.LLAMA_DNA),
-    MAGMA_CUBE(EntityType.MAGMA_CUBE, MGEChemicals.MAGMA_CUBE_DNA),
-    MOOSHROOM(EntityType.MOOSHROOM, MGEChemicals.MOOSHROOM_DNA),
-    MULE(EntityType.MULE, MGEChemicals.MULE_DNA),
-    OCELOT(EntityType.OCELOT, MGEChemicals.OCELOT_DNA),
-    PANDA(EntityType.PANDA, MGEChemicals.PANDA_DNA),
-    PARROT(EntityType.PARROT, MGEChemicals.PARROT_DNA),
-    PHANTOM(EntityType.PHANTOM, MGEChemicals.PHANTOM_DNA),
-    PIG(EntityType.PIG, MGEChemicals.PIG_DNA),
-    PIGLIN(EntityType.PIGLIN, MGEChemicals.PIGLIN_DNA),
-    PIGLIN_BRUTE(EntityType.PIGLIN_BRUTE, MGEChemicals.PIGLIN_DNA),
-    PILLAGER(EntityType.PILLAGER, MGEChemicals.PILLAGER_DNA),
-    POLAR_BEAR(EntityType.POLAR_BEAR, MGEChemicals.POLAR_BEAR_DNA),
-    PUFFERFISH(EntityType.PUFFERFISH, MGEChemicals.PUFFERFISH_DNA),
-    RABBIT(EntityType.RABBIT, MGEChemicals.RABBIT_DNA),
-    RAVAGER(EntityType.RAVAGER, MGEChemicals.RAVAGER_DNA),
-    SALMON(EntityType.SALMON, MGEChemicals.SALMON_DNA),
-    SHEEP(EntityType.SHEEP, MGEChemicals.SHEEP_DNA),
-    SHULKER(EntityType.SHULKER, MGEChemicals.SHULKER_DNA),
-    SILVERFISH(EntityType.SILVERFISH, MGEChemicals.SILVERFISH_DNA),
-    SKELETON(EntityType.SKELETON, MGEChemicals.SKELETON_DNA),
-    SLIME(EntityType.SLIME, MGEChemicals.SLIME_DNA),
-    SNIFFER(EntityType.SNIFFER, MGEChemicals.SNIFFER_DNA),
-    SPIDER(EntityType.SPIDER, MGEChemicals.SPIDER_DNA),
-    SQUID(EntityType.SQUID, MGEChemicals.SQUID_DNA),
-    STRAY(EntityType.STRAY, MGEChemicals.STRAY_DNA),
-    STRIDER(EntityType.STRIDER, MGEChemicals.STRIDER_DNA),
-    TADPOLE(EntityType.TADPOLE, MGEChemicals.FROG_DNA),
-    TRADER_LLAMA(EntityType.TRADER_LLAMA, MGEChemicals.LLAMA_DNA),
-    TROPICAL_FISH(EntityType.TROPICAL_FISH, MGEChemicals.TROPICAL_FISH_DNA),
-    TURTLE(EntityType.TURTLE, MGEChemicals.TURTLE_DNA),
-    VEX(EntityType.VEX, MGEChemicals.VEX_DNA),
-    VILLAGER(EntityType.VILLAGER, MGEChemicals.VILLAGER_DNA),
-    VINDICATOR(EntityType.VINDICATOR, MGEChemicals.VINDICATOR_DNA),
-    WANDERING_TRADER(EntityType.WANDERING_TRADER, MGEChemicals.VILLAGER_DNA),
-    WARDEN(EntityType.WARDEN, MGEChemicals.WARDEN_DNA),
-    WITCH(EntityType.WITCH, MGEChemicals.WITCH_DNA),
-    WITHER(EntityType.WITHER, MGEChemicals.WITHER_DNA),
-    WITHER_SKELETON(EntityType.WITHER_SKELETON, MGEChemicals.WITHER_SKELETON_DNA),
-    WOLF(EntityType.WOLF, MGEChemicals.WOLF_DNA),
-    ZOGLIN(EntityType.ZOGLIN, MGEChemicals.ZOGLIN_DNA),
-    ZOMBIE(EntityType.ZOMBIE, MGEChemicals.ZOMBIE_DNA),
-    ZOMBIE_VILLAGER(EntityType.ZOMBIE_VILLAGER, MGEChemicals.ZOMBIE_VILLAGER_DNA),
-    ZOMBIFIED_PIGLIN(EntityType.ZOMBIFIED_PIGLIN, MGEChemicals.ZOMBIFIED_PIGLIN_DNA);
+    ALLAY("allay", MGEChemicals.ALLAY_DNA),
+    ARMADILLO("armadillo", MGEChemicals.ARMADILLO_DNA),
+    AXOLOTL("axolotl", MGEChemicals.AXOLOTL_DNA),
+    BAT("bat", MGEChemicals.BAT_DNA),
+    BEE("bee", MGEChemicals.BEE_DNA),
+    BLAZE("blaze", MGEChemicals.BLAZE_DNA),
+    BOGGED("bogged", MGEChemicals.BOGGED_DNA),
+    BREEZE("breeze", MGEChemicals.BREEZE_DNA),
+    CAMEL("camel", MGEChemicals.CAMEL_DNA),
+    CAT("cat", MGEChemicals.CAT_DNA),
+    CAVE_SPIDER("cave_spider", MGEChemicals.CAVE_SPIDER_DNA),
+    CHICKEN("chicken", MGEChemicals.CHICKEN_DNA),
+    COD("cod", MGEChemicals.COD_DNA),
+    COW("cow", MGEChemicals.COW_DNA),
+    CREEPER("creeper", MGEChemicals.CREEPER_DNA),
+    DOLPHIN("dolphin", MGEChemicals.DOLPHIN_DNA),
+    DONKEY("donkey", MGEChemicals.DONKEY_DNA),
+    DROWNED("drowned", MGEChemicals.DROWNED_DNA),
+    ELDER_GUARDIAN("elder_guardian", MGEChemicals.ELDER_GUARDIAN_DNA),
+    ENDER_DRAGON("ender_dragon", MGEChemicals.ENDER_DRAGON_DNA),
+    ENDERMAN("enderman", MGEChemicals.ENDERMAN_DNA),
+    ENDERMITE("endermite", MGEChemicals.ENDERMITE_DNA),
+    EVOKER("evoker", MGEChemicals.EVOKER_DNA),
+    FOX("fox", MGEChemicals.FOX_DNA),
+    FROG("frog", MGEChemicals.FROG_DNA),
+    GHAST("ghast", MGEChemicals.GHAST_DNA),
+    GLOW_SQUID("glow_squid", MGEChemicals.GLOW_SQUID_DNA),
+    GOAT("goat", MGEChemicals.GOAT_DNA),
+    GUARDIAN("guardian", MGEChemicals.GUARDIAN_DNA),
+    HOGLIN("hoglin", MGEChemicals.HOGLIN_DNA),
+    HORSE("horse", MGEChemicals.HORSE_DNA),
+    HUSK("husk", MGEChemicals.HUSK_DNA),
+    LLAMA("llama", MGEChemicals.LLAMA_DNA),
+    MAGMA_CUBE("magma_cube", MGEChemicals.MAGMA_CUBE_DNA),
+    MOOSHROOM("mooshroom", MGEChemicals.MOOSHROOM_DNA),
+    MULE("mule", MGEChemicals.MULE_DNA),
+    OCELOT("ocelot", MGEChemicals.OCELOT_DNA),
+    PANDA("panda", MGEChemicals.PANDA_DNA),
+    PARROT("parrot", MGEChemicals.PARROT_DNA),
+    PHANTOM("phantom", MGEChemicals.PHANTOM_DNA),
+    PIG("pig", MGEChemicals.PIG_DNA),
+    PIGLIN("piglin", MGEChemicals.PIGLIN_DNA),
+    PIGLIN_BRUTE("piglin_brute", MGEChemicals.PIGLIN_DNA),
+    PILLAGER("pillager", MGEChemicals.PILLAGER_DNA),
+    POLAR_BEAR("polar_bear", MGEChemicals.POLAR_BEAR_DNA),
+    PUFFERFISH("pufferfish", MGEChemicals.PUFFERFISH_DNA),
+    RABBIT("rabbit", MGEChemicals.RABBIT_DNA),
+    RAVAGER("ravager", MGEChemicals.RAVAGER_DNA),
+    SALMON("salmon", MGEChemicals.SALMON_DNA),
+    SHEEP("sheep", MGEChemicals.SHEEP_DNA),
+    SHULKER("shulker", MGEChemicals.SHULKER_DNA),
+    SILVERFISH("silverfish", MGEChemicals.SILVERFISH_DNA),
+    SKELETON("skeleton", MGEChemicals.SKELETON_DNA),
+    SLIME("slime", MGEChemicals.SLIME_DNA),
+    SNIFFER("sniffer", MGEChemicals.SNIFFER_DNA),
+    SPIDER("spider", MGEChemicals.SPIDER_DNA),
+    SQUID("squid", MGEChemicals.SQUID_DNA),
+    STRAY("stray", MGEChemicals.STRAY_DNA),
+    STRIDER("strider", MGEChemicals.STRIDER_DNA),
+    TADPOLE("tadpole", MGEChemicals.FROG_DNA),
+    TRADER_LLAMA("trader_llama", MGEChemicals.LLAMA_DNA),
+    TROPICAL_FISH("tropical_fish", MGEChemicals.TROPICAL_FISH_DNA),
+    TURTLE("turtle", MGEChemicals.TURTLE_DNA),
+    VEX("vex", MGEChemicals.VEX_DNA),
+    VILLAGER("villager", MGEChemicals.VILLAGER_DNA),
+    VINDICATOR("vindicator", MGEChemicals.VINDICATOR_DNA),
+    WANDERING_TRADER("wandering_trader", MGEChemicals.VILLAGER_DNA),
+    WARDEN("warden", MGEChemicals.WARDEN_DNA),
+    WITCH("witch", MGEChemicals.WITCH_DNA),
+    WITHER("wither", MGEChemicals.WITHER_DNA),
+    WITHER_SKELETON("wither_skeleton", MGEChemicals.WITHER_SKELETON_DNA),
+    WOLF("wolf", MGEChemicals.WOLF_DNA),
+    ZOGLIN("zoglin", MGEChemicals.ZOGLIN_DNA),
+    ZOMBIE("zombie", MGEChemicals.ZOMBIE_DNA),
+    ZOMBIE_VILLAGER("zombie_villager", MGEChemicals.ZOMBIE_VILLAGER_DNA),
+    ZOMBIFIED_PIGLIN("zombified_piglin", MGEChemicals.ZOMBIFIED_PIGLIN_DNA);
 
-    private final EntityType<?> entityType;
+    private final Identifier entityId;
     private final ResourceKey<Chemical> chemical;
 
-    MobDNAMapping(EntityType<?> entityType, ResourceKey<Chemical> chemical) {
-        this.entityType = entityType;
+    MobDNAMapping(String vanillaEntity, ResourceKey<Chemical> chemical) {
+        this.entityId = Identifier.withDefaultNamespace(vanillaEntity);
         this.chemical = chemical;
     }
 
-    public EntityType<?> getEntityType() {
-        return entityType;
+    public Identifier getEntityId() {
+        return entityId;
     }
 
     public ResourceKey<Chemical> getChemical() {
@@ -108,8 +104,9 @@ public enum MobDNAMapping {
 
     @Nullable
     public static ResourceKey<Chemical> getDNAForMob(EntityType<?> type) {
+        Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
         for (MobDNAMapping mapping : values()) {
-            if (mapping.entityType == type) {
+            if (mapping.entityId.equals(id)) {
                 return mapping.chemical;
             }
         }

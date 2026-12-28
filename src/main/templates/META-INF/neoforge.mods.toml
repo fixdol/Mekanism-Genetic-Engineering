@@ -10,33 +10,32 @@ displayName="${mod_name}"
 authors="FixedDolphin927"
 logoFile="logo.png"
 description='''A Mekanism addon for genetic engineering. Extract DNA from mobs, split it into genes, rebuild DNA from genes, and reproduce the items mobs drop.'''
-# Mekanism 10.8 のレシピ本の種類（RecipeBookType）を追加する。機械ごとに1つ要る
 enumExtensions="META-INF/enumextensions.json"
 
 [[dependencies.${mod_id}]]
-    modId="neoforge"
-    type="required"
-    versionRange="[${neo_version},)"
-    ordering="NONE"
-    side="BOTH"
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},)"
+ordering="NONE"
+side="BOTH"
 
 [[dependencies.${mod_id}]]
-    modId="minecraft"
-    type="required"
-    versionRange="${minecraft_version_range}"
-    ordering="NONE"
-    side="BOTH"
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
 
 [[dependencies.${mod_id}]]
-    modId="mekanism"
-    type="required"
-    versionRange="[${mekanism_version},)"
-    ordering="AFTER"
-    side="BOTH"
+modId="mekanism"
+type="required"
+versionRange="[10.8.0,)"
+ordering="AFTER"
+side="BOTH"
 
 [[dependencies.${mod_id}]]
-    modId="jei"
-    type="optional"
-    versionRange="[${jei_version},)"
-    ordering="NONE"
-    side="BOTH"
+modId="jei"
+type="optional"
+versionRange="[${jei_version},)"
+ordering="NONE"
+side="BOTH"
