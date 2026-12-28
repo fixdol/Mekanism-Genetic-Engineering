@@ -1,0 +1,19 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:wither_skeleton_dna"
+  },
+  "first_input": {
+    "amount": 200,
+    "ingredient": "mekanismgeneticengineering:undead_gene"
+  },
+  "second_input": {
+    "amount": 200,
+    "ingredient": "mekanismgeneticengineering:hardness_gene"
+  },
+  "third_input": {
+    "amount": 200,
+    "ingredient": "mekanismgeneticengineering:wither_gene"
+  }
+}

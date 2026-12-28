@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "input": {
+    "amount": 200,
+    "ingredient": "mekanismgeneticengineering:hoglin_dna"
+  },
+  "first_output": {
+    "id": "minecraft:porkchop",
+    "count": 3
+  },
+  "second_output": {
+    "id": "minecraft:leather"
+  },
+  "second_chance": 1.0
+}

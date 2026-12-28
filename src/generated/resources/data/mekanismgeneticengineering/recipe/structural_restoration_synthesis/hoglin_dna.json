@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:hoglin_dna"
+  },
+  "first_input": {
+    "amount": 400,
+    "ingredient": "mekanismgeneticengineering:hot_resistance_gene"
+  },
+  "second_input": {
+    "amount": 400,
+    "ingredient": "mekanismgeneticengineering:smell_gene"
+  }
+}

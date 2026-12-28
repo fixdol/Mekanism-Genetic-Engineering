@@ -1,0 +1,14 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:skeleton_dna"
+  },
+  "first_output": {
+    "id": "minecraft:bone"
+  },
+  "second_output": {
+    "id": "minecraft:arrow"
+  },
+  "second_chance": 1.0
+}

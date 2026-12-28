@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "input": {
+    "amount": 100,
+    "ingredient": "mekanismgeneticengineering:wolf_dna"
+  },
+  "first_output": {
+    "amount": 200,
+    "id": "mekanismgeneticengineering:colorful_gene"
+  },
+  "second_output": {
+    "amount": 200,
+    "id": "mekanismgeneticengineering:intelligence_gene"
+  }
+}

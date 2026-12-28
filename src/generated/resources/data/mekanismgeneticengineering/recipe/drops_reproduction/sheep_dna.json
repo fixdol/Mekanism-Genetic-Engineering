@@ -1,0 +1,14 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:sheep_dna"
+  },
+  "first_output": {
+    "id": "minecraft:mutton"
+  },
+  "second_output": {
+    "id": "minecraft:white_wool"
+  },
+  "second_chance": 1.0
+}

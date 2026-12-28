@@ -1,0 +1,19 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:pillager_dna"
+  },
+  "first_input": {
+    "amount": 240,
+    "ingredient": "mekanismgeneticengineering:general_environmental_compatibility_gene"
+  },
+  "second_input": {
+    "amount": 240,
+    "ingredient": "mekanismgeneticengineering:intelligence_gene"
+  },
+  "third_input": {
+    "amount": 240,
+    "ingredient": "mekanismgeneticengineering:evilness_gene"
+  }
+}

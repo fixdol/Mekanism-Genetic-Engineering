@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/inventory/RecipeBookType",
+      "name": "MEKANISMGENETICENGINEERING_GENE_ANALYSIS",
+      "constructor": "()V",
+      "parameters": []
+    },
+    {
+      "enum": "net/minecraft/world/inventory/RecipeBookType",
+      "name": "MEKANISMGENETICENGINEERING_STRUCTURAL_RESTORATION_SYNTHESIS",
+      "constructor": "()V",
+      "parameters": []
+    },
+    {
+      "enum": "net/minecraft/world/inventory/RecipeBookType",
+      "name": "MEKANISMGENETICENGINEERING_NUCLEAR_ACID_CENTRIFUGE",
+      "constructor": "()V",
+      "parameters": []
+    },
+    {
+      "enum": "net/minecraft/world/inventory/RecipeBookType",
+      "name": "MEKANISMGENETICENGINEERING_DROPS_REPRODUCTION",
+      "constructor": "()V",
+      "parameters": []
+    }
+  ]
+}

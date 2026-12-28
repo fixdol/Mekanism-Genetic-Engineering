@@ -1,0 +1,18 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:rabbit_dna"
+  },
+  "first_output": {
+    "id": "minecraft:rabbit"
+  },
+  "second_output": {
+    "id": "minecraft:rabbit_hide"
+  },
+  "second_chance": 1.0,
+  "third_output": {
+    "id": "minecraft:rabbit_foot"
+  },
+  "third_chance": 0.2
+}

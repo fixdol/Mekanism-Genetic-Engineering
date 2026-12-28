@@ -1,0 +1,19 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:elder_guardian_dna"
+  },
+  "first_input": {
+    "amount": 800,
+    "ingredient": "mekanismgeneticengineering:underwater_adaptation_gene"
+  },
+  "second_input": {
+    "amount": 800,
+    "ingredient": "mekanismgeneticengineering:using_effect_gene"
+  },
+  "third_input": {
+    "amount": 800,
+    "ingredient": "mekanismgeneticengineering:spatial_awareness_gene"
+  }
+}

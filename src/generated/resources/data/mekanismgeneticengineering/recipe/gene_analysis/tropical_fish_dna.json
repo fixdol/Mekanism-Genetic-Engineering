@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "input": {
+    "amount": 100,
+    "ingredient": "mekanismgeneticengineering:tropical_fish_dna"
+  },
+  "first_output": {
+    "amount": 30,
+    "id": "mekanismgeneticengineering:underwater_adaptation_gene"
+  },
+  "second_output": {
+    "amount": 30,
+    "id": "mekanismgeneticengineering:colorful_gene"
+  }
+}

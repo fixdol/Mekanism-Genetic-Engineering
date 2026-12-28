@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:cat_dna"
+  },
+  "first_input": {
+    "amount": 100,
+    "ingredient": "mekanismgeneticengineering:colorful_gene"
+  },
+  "second_input": {
+    "amount": 100,
+    "ingredient": "mekanismgeneticengineering:hearing_gene"
+  }
+}

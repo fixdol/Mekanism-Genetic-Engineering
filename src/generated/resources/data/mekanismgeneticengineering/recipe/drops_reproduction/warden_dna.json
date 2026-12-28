@@ -1,0 +1,10 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:warden_dna"
+  },
+  "first_output": {
+    "id": "minecraft:sculk_catalyst"
+  }
+}

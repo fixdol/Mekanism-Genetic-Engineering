@@ -1,0 +1,15 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:zombie_dna"
+  },
+  "first_input": {
+    "amount": 200,
+    "ingredient": "mekanismgeneticengineering:undead_gene"
+  },
+  "second_input": {
+    "amount": 200,
+    "ingredient": "mekanismgeneticengineering:soft_body_gene"
+  }
+}

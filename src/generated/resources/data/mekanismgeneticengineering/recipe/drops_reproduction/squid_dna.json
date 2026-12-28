@@ -1,0 +1,11 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:squid_dna"
+  },
+  "first_output": {
+    "id": "minecraft:ink_sac",
+    "count": 2
+  }
+}

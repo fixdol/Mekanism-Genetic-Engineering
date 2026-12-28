@@ -1,0 +1,19 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:glow_squid_dna"
+  },
+  "first_input": {
+    "amount": 100,
+    "ingredient": "mekanismgeneticengineering:underwater_adaptation_gene"
+  },
+  "second_input": {
+    "amount": 100,
+    "ingredient": "mekanismgeneticengineering:soft_body_gene"
+  },
+  "third_input": {
+    "amount": 100,
+    "ingredient": "mekanismgeneticengineering:night_vision_gene"
+  }
+}

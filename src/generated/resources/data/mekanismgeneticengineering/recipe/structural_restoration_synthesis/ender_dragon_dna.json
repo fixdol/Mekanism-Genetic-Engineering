@@ -1,0 +1,19 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:ender_dragon_dna"
+  },
+  "first_input": {
+    "amount": 2000,
+    "ingredient": "mekanismgeneticengineering:the_end_gene"
+  },
+  "second_input": {
+    "amount": 2000,
+    "ingredient": "mekanismgeneticengineering:flight_gene"
+  },
+  "third_input": {
+    "amount": 2000,
+    "ingredient": "mekanismgeneticengineering:spatial_awareness_gene"
+  }
+}

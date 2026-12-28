@@ -1,0 +1,19 @@
+{
+  "type": "mekanismgeneticengineering:structural_restoration_synthesis",
+  "output": {
+    "amount": 100,
+    "id": "mekanismgeneticengineering:parrot_dna"
+  },
+  "first_input": {
+    "amount": 60,
+    "ingredient": "mekanismgeneticengineering:hot_resistance_gene"
+  },
+  "second_input": {
+    "amount": 60,
+    "ingredient": "mekanismgeneticengineering:colorful_gene"
+  },
+  "third_input": {
+    "amount": 60,
+    "ingredient": "mekanismgeneticengineering:flight_gene"
+  }
+}
