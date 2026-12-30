@@ -9,7 +9,6 @@ import com.fxd927.mekanismgeneticengineering.common.registries.MGEItems;
 import net.minecraft.data.PackOutput;
 
 public class MGEJapaneseLangProvider extends MGELangProvider {
-
     public MGEJapaneseLangProvider(PackOutput output) {
         super(output, "ja_jp");
     }
@@ -74,6 +73,7 @@ public class MGEJapaneseLangProvider extends MGELangProvider {
         addChemical(MGEChemicals.BOGGED_DNA, "ボグドのDNA");
         addChemical(MGEChemicals.BREEZE_DNA, "ブリーズのDNA");
         addChemical(MGEChemicals.CAMEL_DNA, "ラクダのDNA");
+        addChemical(MGEChemicals.CAMEL_HUSK_DNA, "ラクダハスクのDNA");
         addChemical(MGEChemicals.CAT_DNA, "ネコのDNA");
         addChemical(MGEChemicals.CAVE_SPIDER_DNA, "洞窟グモのDNA");
         addChemical(MGEChemicals.CHICKEN_DNA, "ニワトリのDNA");
@@ -90,10 +90,12 @@ public class MGEJapaneseLangProvider extends MGELangProvider {
         addChemical(MGEChemicals.EVOKER_DNA, "エヴォーカーのDNA");
         addChemical(MGEChemicals.FOX_DNA, "キツネのDNA");
         addChemical(MGEChemicals.FROG_DNA, "カエルのDNA");
+        addChemical(MGEChemicals.FROSTBITE_DNA, "フロストバイトのDNA");
         addChemical(MGEChemicals.GHAST_DNA, "ガストのDNA");
         addChemical(MGEChemicals.GLOW_SQUID_DNA, "ヒカリイカのDNA");
         addChemical(MGEChemicals.GOAT_DNA, "ヤギのDNA");
         addChemical(MGEChemicals.GUARDIAN_DNA, "ガーディアンのDNA");
+        addChemical(MGEChemicals.HAPPY_GHAST_DNA, "ハッピーガストのDNA");
         addChemical(MGEChemicals.HOGLIN_DNA, "ホグリンのDNA");
         addChemical(MGEChemicals.HORSE_DNA, "ウマのDNA");
         addChemical(MGEChemicals.HUSK_DNA, "ハスクのDNA");
@@ -101,8 +103,10 @@ public class MGEJapaneseLangProvider extends MGELangProvider {
         addChemical(MGEChemicals.MAGMA_CUBE_DNA, "マグマキューブのDNA");
         addChemical(MGEChemicals.MOOSHROOM_DNA, "ムーシュルームのDNA");
         addChemical(MGEChemicals.MULE_DNA, "ラバのDNA");
+        addChemical(MGEChemicals.NAUTILUS_DNA, "オウムガイのDNA");
         addChemical(MGEChemicals.OCELOT_DNA, "ヤマネコのDNA");
         addChemical(MGEChemicals.PANDA_DNA, "パンダのDNA");
+        addChemical(MGEChemicals.PARCHED_DNA, "パーチドのDNA");
         addChemical(MGEChemicals.PARROT_DNA, "オウムのDNA");
         addChemical(MGEChemicals.PHANTOM_DNA, "ファントムのDNA");
         addChemical(MGEChemicals.PIG_DNA, "ブタのDNA");
@@ -123,6 +127,7 @@ public class MGEJapaneseLangProvider extends MGELangProvider {
         addChemical(MGEChemicals.SQUID_DNA, "イカのDNA");
         addChemical(MGEChemicals.STRAY_DNA, "ストレイのDNA");
         addChemical(MGEChemicals.STRIDER_DNA, "ストライダーのDNA");
+        addChemical(MGEChemicals.SULFUR_CUBE_DNA, "サルファーキューブのDNA");
         addChemical(MGEChemicals.TROPICAL_FISH_DNA, "熱帯魚のDNA");
         addChemical(MGEChemicals.TURTLE_DNA, "カメのDNA");
         addChemical(MGEChemicals.VEX_DNA, "ヴェックスのDNA");
@@ -135,6 +140,7 @@ public class MGEJapaneseLangProvider extends MGELangProvider {
         addChemical(MGEChemicals.WOLF_DNA, "オオカミのDNA");
         addChemical(MGEChemicals.ZOGLIN_DNA, "ゾグリンのDNA");
         addChemical(MGEChemicals.ZOMBIE_DNA, "ゾンビのDNA");
+        addChemical(MGEChemicals.ZOMBIE_NAUTILUS_DNA, "ゾンビオウムガイのDNA");
         addChemical(MGEChemicals.ZOMBIE_VILLAGER_DNA, "ゾンビ村人のDNA");
         addChemical(MGEChemicals.ZOMBIFIED_PIGLIN_DNA, "ゾンビピグリンのDNA");
         addChemical(MGEChemicals.BUG_GENE, "虫の遺伝子");

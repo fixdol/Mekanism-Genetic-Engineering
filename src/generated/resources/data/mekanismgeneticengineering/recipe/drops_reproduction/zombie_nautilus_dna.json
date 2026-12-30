@@ -1,0 +1,10 @@
+{
+  "type": "mekanismgeneticengineering:drops_reproduction",
+  "first_output": {
+    "id": "minecraft:rotten_flesh"
+  },
+  "input": {
+    "amount": 1000,
+    "ingredient": "mekanismgeneticengineering:zombie_nautilus_dna"
+  }
+}

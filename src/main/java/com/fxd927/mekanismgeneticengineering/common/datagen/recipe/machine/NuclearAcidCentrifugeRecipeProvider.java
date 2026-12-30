@@ -53,15 +53,18 @@ public class NuclearAcidCentrifugeRecipeProvider extends MGESubRecipeProvider {
         extract(output, "wither_skeleton_dna", "wither_skeleton_skull", MGEChemicals.WITHER_SKELETON_DNA, 250);
         extract(output, "zombie_dna", "zombie_head", MGEChemicals.ZOMBIE_DNA, 250);
         extract(output, "skeleton_dna", "skeleton_skull", MGEChemicals.SKELETON_DNA, 250);
+        extract(output, "frostbite_dna", "ice_ball", MGEChemicals.FROSTBITE_DNA, 125);
+        extract(output, "nautilus_dna", "nautilus_shell", MGEChemicals.NAUTILUS_DNA, 250);
+        extract(output, "happy_ghast_dna", "dried_ghast", MGEChemicals.HAPPY_GHAST_DNA, 250);
     }
 
     private void extract(RecipeOutput output, String name, String material, ResourceKey<Chemical> dna, int dnaAmount) {
         NuclearAcidCentrifugeRecipeBuilder.nuclearAcidCentrifuge(
-                    vanillaItem(material, 1),
-                    chemical(MGEChemicals.PHENOL, PHENOL_AMOUNT),
-                    chemical(MGEChemicals.CHLOROFORM, CHLOROFORM_AMOUNT),
-                    chemicalOutput(dna, dnaAmount)
-              ).unlockedBy("has_nuclear_acid_centrifuge", has(MGEBlocks.NUCLEAR_ACID_CENTRIFUGE.asItem()))
-              .save(output, rl("nuclear_acid_centrifuge/" + name));
+                        vanillaItem(material, 1),
+                        chemical(MGEChemicals.PHENOL, PHENOL_AMOUNT),
+                        chemical(MGEChemicals.CHLOROFORM, CHLOROFORM_AMOUNT),
+                        chemicalOutput(dna, dnaAmount)
+                ).unlockedBy("has_nuclear_acid_centrifuge", has(MGEBlocks.NUCLEAR_ACID_CENTRIFUGE.asItem()))
+                .save(output, rl("nuclear_acid_centrifuge/" + name));
     }
 }

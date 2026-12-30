@@ -1,0 +1,19 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 160,
+    "id": "mekanismgeneticengineering:multiplication_gene"
+  },
+  "input": {
+    "amount": 100,
+    "ingredient": "mekanismgeneticengineering:sulfur_cube_dna"
+  },
+  "second_output": {
+    "amount": 160,
+    "id": "mekanismgeneticengineering:soft_body_gene"
+  },
+  "third_output": {
+    "amount": 160,
+    "id": "mekanism:sulfur_dioxide"
+  }
+}

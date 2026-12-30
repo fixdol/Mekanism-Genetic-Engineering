@@ -1,0 +1,19 @@
+{
+  "type": "mekanismgeneticengineering:gene_analysis",
+  "first_output": {
+    "amount": 320,
+    "id": "mekanismgeneticengineering:hot_resistance_gene"
+  },
+  "input": {
+    "amount": 100,
+    "ingredient": "mekanismgeneticengineering:camel_husk_dna"
+  },
+  "second_output": {
+    "amount": 320,
+    "id": "mekanismgeneticengineering:jumping_gene"
+  },
+  "third_output": {
+    "amount": 320,
+    "id": "mekanismgeneticengineering:undead_gene"
+  }
+}

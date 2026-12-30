@@ -5,6 +5,7 @@ import com.fxd927.mekanismgeneticengineering.common.datagen.recipe.builder.GeneA
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEBlocks;
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEChemicals;
 import mekanism.api.chemical.Chemical;
+import mekanism.api.chemical.ChemicalIds;
 import mekanism.api.chemical.ChemicalStackTemplate;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -12,7 +13,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 
 public class GeneAnalysisRecipeProvider extends MGESubRecipeProvider {
-
     private static final int DNA_AMOUNT = 100;
 
     public GeneAnalysisRecipeProvider(HolderGetter<Item> items, HolderGetter<Chemical> chemicals) {
@@ -90,6 +90,13 @@ public class GeneAnalysisRecipeProvider extends MGESubRecipeProvider {
         analyze(output, "mooshroom_dna", MGEChemicals.MOOSHROOM_DNA, gene(MGEChemicals.MILK_PRODUCTION_GENE, 200), gene(MGEChemicals.COLORFUL_GENE, 200));
         analyze(output, "polar_bear_dna", MGEChemicals.POLAR_BEAR_DNA, gene(MGEChemicals.COLD_RESISTANCE_GENE, 200), gene(MGEChemicals.SMELL_GENE, 200));
         analyze(output, "vindicator_dna", MGEChemicals.VINDICATOR_DNA, gene(MGEChemicals.EVILNESS_GENE, 240), gene(MGEChemicals.INTELLIGENCE_GENE, 240));
+        analyze(output, "frostbite_dna", MGEChemicals.FROSTBITE_DNA, gene(MGEChemicals.UNDEAD_GENE, 240), gene(MGEChemicals.SOFT_BODY_GENE, 240), gene(MGEChemicals.COLD_RESISTANCE_GENE, 240));
+        analyze(output, "nautilus_dna", MGEChemicals.NAUTILUS_DNA, gene(MGEChemicals.UNDERWATER_ADAPTATION_GENE, 150), gene(MGEChemicals.HARDNESS_GENE, 150));
+        analyze(output, "zombie_nautilus_dna", MGEChemicals.ZOMBIE_NAUTILUS_DNA, gene(MGEChemicals.UNDERWATER_ADAPTATION_GENE, 150), gene(MGEChemicals.HARDNESS_GENE, 150), gene(MGEChemicals.UNDEAD_GENE, 150));
+        analyze(output, "camel_husk_dna", MGEChemicals.CAMEL_HUSK_DNA, gene(MGEChemicals.HOT_RESISTANCE_GENE, 320), gene(MGEChemicals.JUMPING_GENE, 320), gene(MGEChemicals.UNDEAD_GENE, 320));
+        analyze(output, "parched_dna", MGEChemicals.PARCHED_DNA, gene(MGEChemicals.UNDEAD_GENE, 160), gene(MGEChemicals.HARDNESS_GENE, 160), gene(MGEChemicals.HOT_RESISTANCE_GENE, 160));
+        analyze(output, "happy_ghast_dna", MGEChemicals.HAPPY_GHAST_DNA, gene(MGEChemicals.HOT_RESISTANCE_GENE, 200), gene(MGEChemicals.FLIGHT_GENE, 200), gene(MGEChemicals.TRANSPORTATION_GENE, 200));
+        analyze(output, "sulfur_cube_dna", MGEChemicals.SULFUR_CUBE_DNA, gene(MGEChemicals.MULTIPLICATION_GENE, 160), gene(MGEChemicals.SOFT_BODY_GENE, 160), gene(ChemicalIds.SULFUR_DIOXIDE, 160));
     }
 
     private ChemicalStackTemplate gene(ResourceKey<Chemical> gene, int amount) {
@@ -98,11 +105,11 @@ public class GeneAnalysisRecipeProvider extends MGESubRecipeProvider {
 
     private void analyze(RecipeOutput output, String name, ResourceKey<Chemical> dna, ChemicalStackTemplate... genes) {
         GeneAnalysisRecipeBuilder.geneAnalysis(
-                    chemical(dna, DNA_AMOUNT),
-                    genes[0],
-                    genes.length > 1 ? genes[1] : null,
-                    genes.length > 2 ? genes[2] : null
-              ).unlockedBy("has_gene_analyzer", has(MGEBlocks.GENE_ANALYZER.asItem()))
-              .save(output, rl("gene_analysis/" + name));
+                        chemical(dna, DNA_AMOUNT),
+                        genes[0],
+                        genes.length > 1 ? genes[1] : null,
+                        genes.length > 2 ? genes[2] : null
+                ).unlockedBy("has_gene_analyzer", has(MGEBlocks.GENE_ANALYZER.asItem()))
+                .save(output, rl("gene_analysis/" + name));
     }
 }

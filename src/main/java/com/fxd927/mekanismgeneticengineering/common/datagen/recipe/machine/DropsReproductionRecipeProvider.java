@@ -5,11 +5,19 @@ import com.fxd927.mekanismgeneticengineering.common.datagen.recipe.builder.Drops
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEBlocks;
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEChemicals;
 import mekanism.api.chemical.Chemical;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionContents;
 
 public class DropsReproductionRecipeProvider extends MGESubRecipeProvider {
 
@@ -73,6 +81,11 @@ public class DropsReproductionRecipeProvider extends MGESubRecipeProvider {
         reproduce(output, "zombie_villager_dna", MGEChemicals.ZOMBIE_VILLAGER_DNA, 1000, drop("rotten_flesh"), chance(drop("iron_ingot"), 0.05));
         reproduce(output, "zombified_piglin_dna", MGEChemicals.ZOMBIFIED_PIGLIN_DNA, 1000, drop("rotten_flesh"), chance(drop("gold_nugget"), 1.0), chance(drop("gold_ingot"), 0.05));
         reproduce(output, "bogged_dna", MGEChemicals.BOGGED_DNA, 1000, drop("bone"), chance(drop("arrow"), 1.0));
+        reproduce(output, "frostbite_dna", MGEChemicals.FROSTBITE_DNA, 1000, drop("rotten_flesh"), chance(drop("ice_ball"), 0.75));
+        reproduce(output, "nautilus_dna", MGEChemicals.NAUTILUS_DNA, 1000, drop("nautilus_shell"));
+        reproduce(output, "zombie_nautilus_dna", MGEChemicals.ZOMBIE_NAUTILUS_DNA, 1000, drop("rotten_flesh"));
+        reproduce(output, "camel_husk_dna", MGEChemicals.CAMEL_HUSK_DNA, 1000, drop("rotten_flesh", 2));
+        reproduce(output, "parched_dna", MGEChemicals.PARCHED_DNA, 1000, drop("bone"), chance(drop("arrow"), 1.0), chance(tippedArrow("weakness"), 0.5));
     }
 
     private ItemStackTemplate drop(String name) {
@@ -81,6 +94,14 @@ public class DropsReproductionRecipeProvider extends MGESubRecipeProvider {
 
     private ItemStackTemplate drop(String name, int count) {
         return vanillaOutput(name, count);
+    }
+
+    private ItemStackTemplate tippedArrow(String potion) {
+        Holder<Potion> holder = BuiltInRegistries.POTION.getOrThrow(ResourceKey.create(Registries.POTION, Identifier.withDefaultNamespace(potion)));
+        DataComponentPatch patch = DataComponentPatch.builder()
+                .set(DataComponents.POTION_CONTENTS, new PotionContents(holder))
+                .build();
+        return new ItemStackTemplate(items.getOrThrow(vanilla("tipped_arrow")), 1, patch);
     }
 
     private static Chance chance(ItemStackTemplate drop, double chance) {
@@ -96,7 +117,7 @@ public class DropsReproductionRecipeProvider extends MGESubRecipeProvider {
             builder.thirdOutput(extra[1].drop(), extra[1].chance());
         }
         builder.unlockedBy("has_drops_reproducer", has(MGEBlocks.DROPS_REPRODUCER.asItem()))
-              .save(output, rl("drops_reproduction/" + name));
+                .save(output, rl("drops_reproduction/" + name));
     }
 
     private record Chance(ItemStackTemplate drop, double chance) {

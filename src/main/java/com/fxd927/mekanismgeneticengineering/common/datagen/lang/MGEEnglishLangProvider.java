@@ -9,7 +9,6 @@ import com.fxd927.mekanismgeneticengineering.common.registries.MGEItems;
 import net.minecraft.data.PackOutput;
 
 public class MGEEnglishLangProvider extends MGELangProvider {
-
     public MGEEnglishLangProvider(PackOutput output) {
         super(output, "en_us");
     }
@@ -74,6 +73,7 @@ public class MGEEnglishLangProvider extends MGELangProvider {
         addChemical(MGEChemicals.BOGGED_DNA, "Bogged DNA");
         addChemical(MGEChemicals.BREEZE_DNA, "Breeze DNA");
         addChemical(MGEChemicals.CAMEL_DNA, "Camel DNA");
+        addChemical(MGEChemicals.CAMEL_HUSK_DNA, "Camel Husk DNA");
         addChemical(MGEChemicals.CAT_DNA, "Cat DNA");
         addChemical(MGEChemicals.CAVE_SPIDER_DNA, "Cave Spider DNA");
         addChemical(MGEChemicals.CHICKEN_DNA, "Chicken DNA");
@@ -90,10 +90,12 @@ public class MGEEnglishLangProvider extends MGELangProvider {
         addChemical(MGEChemicals.EVOKER_DNA, "Evoker DNA");
         addChemical(MGEChemicals.FOX_DNA, "Fox DNA");
         addChemical(MGEChemicals.FROG_DNA, "Frog DNA");
+        addChemical(MGEChemicals.FROSTBITE_DNA, "Frostbite DNA");
         addChemical(MGEChemicals.GHAST_DNA, "Ghast DNA");
         addChemical(MGEChemicals.GLOW_SQUID_DNA, "Glow Squid DNA");
         addChemical(MGEChemicals.GOAT_DNA, "Goat DNA");
         addChemical(MGEChemicals.GUARDIAN_DNA, "Guardian DNA");
+        addChemical(MGEChemicals.HAPPY_GHAST_DNA, "Happy Ghast DNA");
         addChemical(MGEChemicals.HOGLIN_DNA, "Hoglin DNA");
         addChemical(MGEChemicals.HORSE_DNA, "Horse DNA");
         addChemical(MGEChemicals.HUSK_DNA, "Husk DNA");
@@ -101,8 +103,10 @@ public class MGEEnglishLangProvider extends MGELangProvider {
         addChemical(MGEChemicals.MAGMA_CUBE_DNA, "Magma Cube DNA");
         addChemical(MGEChemicals.MOOSHROOM_DNA, "Mooshroom DNA");
         addChemical(MGEChemicals.MULE_DNA, "Mule DNA");
+        addChemical(MGEChemicals.NAUTILUS_DNA, "Nautilus DNA");
         addChemical(MGEChemicals.OCELOT_DNA, "Ocelot DNA");
         addChemical(MGEChemicals.PANDA_DNA, "Panda DNA");
+        addChemical(MGEChemicals.PARCHED_DNA, "Parched DNA");
         addChemical(MGEChemicals.PARROT_DNA, "Parrot DNA");
         addChemical(MGEChemicals.PHANTOM_DNA, "Phantom DNA");
         addChemical(MGEChemicals.PIG_DNA, "Pig DNA");
@@ -123,6 +127,7 @@ public class MGEEnglishLangProvider extends MGELangProvider {
         addChemical(MGEChemicals.SQUID_DNA, "Squid DNA");
         addChemical(MGEChemicals.STRAY_DNA, "Stray DNA");
         addChemical(MGEChemicals.STRIDER_DNA, "Strider DNA");
+        addChemical(MGEChemicals.SULFUR_CUBE_DNA, "Sulfur Cube DNA");
         addChemical(MGEChemicals.TROPICAL_FISH_DNA, "Tropical Fish DNA");
         addChemical(MGEChemicals.TURTLE_DNA, "Turtle DNA");
         addChemical(MGEChemicals.VEX_DNA, "Vex DNA");
@@ -135,6 +140,7 @@ public class MGEEnglishLangProvider extends MGELangProvider {
         addChemical(MGEChemicals.WOLF_DNA, "Wolf DNA");
         addChemical(MGEChemicals.ZOGLIN_DNA, "Zoglin DNA");
         addChemical(MGEChemicals.ZOMBIE_DNA, "Zombie DNA");
+        addChemical(MGEChemicals.ZOMBIE_NAUTILUS_DNA, "Zombie Nautilus DNA");
         addChemical(MGEChemicals.ZOMBIE_VILLAGER_DNA, "Zombie Villager DNA");
         addChemical(MGEChemicals.ZOMBIFIED_PIGLIN_DNA, "Zombified Piglin DNA");
         addChemical(MGEChemicals.BUG_GENE, "Bug Gene");

@@ -5,6 +5,7 @@ import com.fxd927.mekanismgeneticengineering.common.datagen.recipe.builder.Struc
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEBlocks;
 import com.fxd927.mekanismgeneticengineering.common.registries.MGEChemicals;
 import mekanism.api.chemical.Chemical;
+import mekanism.api.chemical.ChemicalIds;
 import mekanism.api.recipes.ingredients.ChemicalStackIngredient;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -12,7 +13,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 
 public class StructuralRestorationSynthesisRecipeProvider extends MGESubRecipeProvider {
-
     public StructuralRestorationSynthesisRecipeProvider(HolderGetter<Item> items, HolderGetter<Chemical> chemicals) {
         super(items, chemicals);
     }
@@ -88,6 +88,13 @@ public class StructuralRestorationSynthesisRecipeProvider extends MGESubRecipePr
         synthesize(output, "mooshroom_dna", MGEChemicals.MOOSHROOM_DNA, 100, gene(MGEChemicals.MILK_PRODUCTION_GENE, 200), gene(MGEChemicals.COLORFUL_GENE, 200));
         synthesize(output, "polar_bear_dna", MGEChemicals.POLAR_BEAR_DNA, 100, gene(MGEChemicals.COLD_RESISTANCE_GENE, 200), gene(MGEChemicals.SMELL_GENE, 200));
         synthesize(output, "vindicator_dna", MGEChemicals.VINDICATOR_DNA, 100, gene(MGEChemicals.EVILNESS_GENE, 240), gene(MGEChemicals.INTELLIGENCE_GENE, 240));
+        synthesize(output, "frostbite_dna", MGEChemicals.FROSTBITE_DNA, 100, gene(MGEChemicals.UNDEAD_GENE, 240), gene(MGEChemicals.SOFT_BODY_GENE, 240), gene(MGEChemicals.COLD_RESISTANCE_GENE, 240));
+        synthesize(output, "nautilus_dna", MGEChemicals.NAUTILUS_DNA, 100, gene(MGEChemicals.UNDERWATER_ADAPTATION_GENE, 150), gene(MGEChemicals.HARDNESS_GENE, 150));
+        synthesize(output, "zombie_nautilus_dna", MGEChemicals.ZOMBIE_NAUTILUS_DNA, 100, gene(MGEChemicals.UNDERWATER_ADAPTATION_GENE, 150), gene(MGEChemicals.HARDNESS_GENE, 150), gene(MGEChemicals.UNDEAD_GENE, 150));
+        synthesize(output, "camel_husk_dna", MGEChemicals.CAMEL_HUSK_DNA, 100, gene(MGEChemicals.HOT_RESISTANCE_GENE, 320), gene(MGEChemicals.JUMPING_GENE, 320), gene(MGEChemicals.UNDEAD_GENE, 320));
+        synthesize(output, "parched_dna", MGEChemicals.PARCHED_DNA, 100, gene(MGEChemicals.UNDEAD_GENE, 160), gene(MGEChemicals.HARDNESS_GENE, 160), gene(MGEChemicals.HOT_RESISTANCE_GENE, 160));
+        synthesize(output, "happy_ghast_dna", MGEChemicals.HAPPY_GHAST_DNA, 100, gene(MGEChemicals.HOT_RESISTANCE_GENE, 200), gene(MGEChemicals.FLIGHT_GENE, 200), gene(MGEChemicals.TRANSPORTATION_GENE, 200));
+        synthesize(output, "sulfur_cube_dna", MGEChemicals.SULFUR_CUBE_DNA, 100, gene(MGEChemicals.MULTIPLICATION_GENE, 160), gene(MGEChemicals.SOFT_BODY_GENE, 160), gene(ChemicalIds.SULFUR_DIOXIDE, 160));
     }
 
     private ChemicalStackIngredient gene(ResourceKey<Chemical> gene, int amount) {
@@ -96,11 +103,11 @@ public class StructuralRestorationSynthesisRecipeProvider extends MGESubRecipePr
 
     private void synthesize(RecipeOutput output, String name, ResourceKey<Chemical> dna, int dnaAmount, ChemicalStackIngredient... genes) {
         StructuralRestorationSynthesisRecipeBuilder.structuralRestorationSynthesis(
-                    genes[0],
-                    genes[1],
-                    genes.length > 2 ? genes[2] : null,
-                    chemicalOutput(dna, dnaAmount)
-              ).unlockedBy("has_structural_restoration_synthesis_machine", has(MGEBlocks.STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE.asItem()))
-              .save(output, rl("structural_restoration_synthesis/" + name));
+                        genes[0],
+                        genes[1],
+                        genes.length > 2 ? genes[2] : null,
+                        chemicalOutput(dna, dnaAmount)
+                ).unlockedBy("has_structural_restoration_synthesis_machine", has(MGEBlocks.STRUCTURAL_RESTORATION_SYNTHESIS_MACHINE.asItem()))
+                .save(output, rl("structural_restoration_synthesis/" + name));
     }
 }
