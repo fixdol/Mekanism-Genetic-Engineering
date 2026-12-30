@@ -9,7 +9,7 @@
     "item": "minecraft:sniffer_egg"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:sniffer_dna"
   },
   "second_input": {

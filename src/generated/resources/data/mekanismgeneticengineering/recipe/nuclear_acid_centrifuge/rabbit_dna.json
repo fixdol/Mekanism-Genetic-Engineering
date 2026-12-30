@@ -9,7 +9,7 @@
     "item": "minecraft:rabbit"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:rabbit_dna"
   },
   "second_input": {

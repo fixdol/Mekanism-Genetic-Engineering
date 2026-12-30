@@ -9,7 +9,7 @@
     "item": "minecraft:breeze_rod"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:breeze_dna"
   },
   "second_input": {

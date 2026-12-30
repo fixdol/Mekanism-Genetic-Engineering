@@ -9,7 +9,7 @@
     "item": "minecraft:tropical_fish"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:tropical_fish_dna"
   },
   "second_input": {

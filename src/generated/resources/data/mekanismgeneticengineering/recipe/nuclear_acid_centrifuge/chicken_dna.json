@@ -9,7 +9,7 @@
     "item": "minecraft:chicken"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:chicken_dna"
   },
   "second_input": {

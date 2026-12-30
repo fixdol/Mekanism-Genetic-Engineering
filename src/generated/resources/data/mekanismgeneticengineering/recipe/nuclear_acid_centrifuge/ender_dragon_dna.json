@@ -9,7 +9,7 @@
     "item": "minecraft:dragon_head"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:ender_dragon_dna"
   },
   "second_input": {

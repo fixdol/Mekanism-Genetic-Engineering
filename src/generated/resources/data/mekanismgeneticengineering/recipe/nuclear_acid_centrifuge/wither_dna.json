@@ -9,7 +9,7 @@
     "item": "minecraft:nether_star"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:wither_dna"
   },
   "second_input": {

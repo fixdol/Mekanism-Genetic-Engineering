@@ -9,7 +9,7 @@
     "item": "minecraft:goat_horn"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:goat_dna"
   },
   "second_input": {

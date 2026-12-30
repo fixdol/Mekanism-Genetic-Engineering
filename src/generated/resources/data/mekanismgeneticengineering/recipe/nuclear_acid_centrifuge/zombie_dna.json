@@ -9,7 +9,7 @@
     "item": "minecraft:zombie_head"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:zombie_dna"
   },
   "second_input": {

@@ -9,7 +9,7 @@
     "item": "minecraft:magma_cream"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:magma_cube_dna"
   },
   "second_input": {

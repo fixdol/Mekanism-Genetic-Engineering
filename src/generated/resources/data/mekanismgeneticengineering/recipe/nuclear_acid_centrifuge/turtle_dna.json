@@ -9,7 +9,7 @@
     "item": "minecraft:turtle_scute"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:turtle_dna"
   },
   "second_input": {

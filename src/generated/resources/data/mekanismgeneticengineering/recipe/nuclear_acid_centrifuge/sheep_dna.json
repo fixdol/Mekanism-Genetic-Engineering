@@ -9,7 +9,7 @@
     "item": "minecraft:mutton"
   },
   "output": {
-    "amount": 500,
+    "amount": 125,
     "id": "mekanismgeneticengineering:sheep_dna"
   },
   "second_input": {

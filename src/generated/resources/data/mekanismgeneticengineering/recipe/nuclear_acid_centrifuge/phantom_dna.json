@@ -9,7 +9,7 @@
     "item": "minecraft:phantom_membrane"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:phantom_dna"
   },
   "second_input": {

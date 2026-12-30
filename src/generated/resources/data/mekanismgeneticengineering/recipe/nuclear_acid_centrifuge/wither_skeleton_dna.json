@@ -9,7 +9,7 @@
     "item": "minecraft:wither_skeleton_skull"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:wither_skeleton_dna"
   },
   "second_input": {

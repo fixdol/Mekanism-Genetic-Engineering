@@ -9,7 +9,7 @@
     "item": "minecraft:ink_sac"
   },
   "output": {
-    "amount": 500,
+    "amount": 125,
     "id": "mekanismgeneticengineering:squid_dna"
   },
   "second_input": {

@@ -9,7 +9,7 @@
     "item": "minecraft:pufferfish"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:pufferfish_dna"
   },
   "second_input": {

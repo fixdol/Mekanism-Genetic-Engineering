@@ -9,7 +9,7 @@
     "item": "minecraft:cod"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:cod_dna"
   },
   "second_input": {

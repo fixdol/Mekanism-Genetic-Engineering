@@ -9,7 +9,7 @@
     "item": "minecraft:porkchop"
   },
   "output": {
-    "amount": 500,
+    "amount": 125,
     "id": "mekanismgeneticengineering:pig_dna"
   },
   "second_input": {

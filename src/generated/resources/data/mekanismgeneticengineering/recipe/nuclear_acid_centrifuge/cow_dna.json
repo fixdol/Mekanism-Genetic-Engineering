@@ -9,7 +9,7 @@
     "item": "minecraft:beef"
   },
   "output": {
-    "amount": 500,
+    "amount": 125,
     "id": "mekanismgeneticengineering:cow_dna"
   },
   "second_input": {

@@ -9,7 +9,7 @@
     "item": "minecraft:creeper_head"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:creeper_dna"
   },
   "second_input": {

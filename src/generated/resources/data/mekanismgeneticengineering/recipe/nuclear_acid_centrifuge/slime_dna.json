@@ -9,7 +9,7 @@
     "item": "minecraft:slime_ball"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:slime_dna"
   },
   "second_input": {

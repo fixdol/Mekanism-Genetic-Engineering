@@ -9,7 +9,7 @@
     "item": "minecraft:spider_eye"
   },
   "output": {
-    "amount": 1000,
+    "amount": 250,
     "id": "mekanismgeneticengineering:spider_dna"
   },
   "second_input": {

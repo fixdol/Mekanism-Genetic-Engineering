@@ -9,7 +9,7 @@
     "item": "minecraft:glow_ink_sac"
   },
   "output": {
-    "amount": 500,
+    "amount": 125,
     "id": "mekanismgeneticengineering:glow_squid_dna"
   },
   "second_input": {
